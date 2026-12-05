@@ -968,6 +968,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
           <h3>Pick a time</h3>
           <label for="b-type">What are you booking?
             <select id="b-type">
+              <option value="" selected disabled>Choose one</option>
               <option value="Free discovery call (30 min)">Free discovery call (30 min) · school and district leaders</option>
               <option value="Homework help session, $25 founding rate">Homework help session · $25 founding rate</option>
               <option value="Teacher Coaching, $40">Teacher Coaching (1:1 lesson prep) · $40</option>
@@ -1266,6 +1267,7 @@ function show(sl){[].forEach.call(box.children,function(x){x.hidden=x.dataset.sl
   Cal.ns[sl]('ui',{cssVarsPerTheme:{light:{'cal-brand':'#2E3B32'},dark:{'cal-brand':'#B8753E'}},hideEventTypeDetails:false,layout:'month_view'})}catch(e){}}
  open.href='https://cal.com/'+USER+'/'+sl}
 function upd(){var v=sel.value,sl=slug(v),pkg=/^Homework help · /.test(v);
+ if(!v){wrap.hidden=true;days.hidden=true;slots.hidden=true;cb.hidden=true;st.hidden=true;return}
  wrap.hidden=!sl;days.hidden=!!sl||pkg||/^Academy/.test(v);slots.hidden=days.hidden;cb.hidden=!!sl;if(sl){st.hidden=true;show(sl)}
  if(pkg){cb.disabled=false;cb.textContent='Continue to payment'}}
 cb.addEventListener('click',function(e){var v=sel.value,m=v.match(/^Homework help · (\d) days? a week for (\d) weeks? · (\$[\d,]+)/);if(!m)return;e.stopImmediatePropagation();
