@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Session Feedback · Strong Ground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1D1F1C;--green:#2E3B32;--copper:#B8753E;--copper-d:#9A5F2E;--stone:#F6F7F4;--ink:#1D1F1C;--muted:#555B55;--line:#DADDD6;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif}
+header{background:var(--dark);padding:18px 16px}
+header .in{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#F6F7F4;text-decoration:none}
+.brand{font-family:Gelasio,serif;font-weight:700;font-size:1.25rem}
+.back{font-size:.9rem;color:#E0A774!important}
+main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
+h1{font-family:Gelasio,serif;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .4em}
+.lede{color:var(--muted);margin:0 0 28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:20px}
+label,legend{font-weight:600;font-size:.95rem}
+label{display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--stone);width:100%;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.stars{display:flex;gap:8px;margin-top:8px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--stone);cursor:pointer;font-weight:600}
+.stars input:checked+label{background:var(--green);color:#fff;border-color:var(--green)}
+.stars input:focus-visible+label{outline:3px solid var(--copper);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;max-width:272px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:3px;flex:none}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem}
+button{font:inherit;font-weight:600;background:var(--copper-d);color:#fff;border:0;border-radius:8px;padding:14px 20px;min-height:48px;cursor:pointer}
+button:hover{background:var(--copper)}
+.thanks{background:#E8EEE8;border-radius:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="brand" href="./">Strong Ground</a><a class="back" href="./">&larr; Back to the site</a></div></header>
+<main>
+  <span class="eyebrow">Session feedback</span>
+  <h1>How did it go?</h1>
+  <p class="lede">Your honest feedback helps me get better for every family, teacher and school I work with. It takes about 2 minutes.</p>
+  <form id="fb">
+    <label for="f-name">First name<span class="hint">Optional</span><input id="f-name" autocomplete="given-name"></label>
+    <label for="f-svc">Which service?
+      <select id="f-svc" required>
+        <option value="" selected disabled>Choose one</option>
+        <option>1:1 Tutoring</option><option>Homework Help</option>
+        <option>Teacher Coaching</option><option>Coaching cycle</option>
+        <option>Strong Ground Academy session</option>
+        <option>Coaching Partnership</option><option>Professional development</option>
+        <option>Other</option>
+      </select></label>
+    <fieldset>
+      <legend>Overall, how was it?</legend>
+      <div class="stars">
+        <input type="radio" name="rate" id="r1" value="1" required><label for="r1">1</label>
+        <input type="radio" name="rate" id="r2" value="2"><label for="r2">2</label>
+        <input type="radio" name="rate" id="r3" value="3"><label for="r3">3</label>
+        <input type="radio" name="rate" id="r4" value="4"><label for="r4">4</label>
+        <input type="radio" name="rate" id="r5" value="5"><label for="r5">5</label>
+      </div>
+      <div class="scale"><span>Not helpful</span><span>Very helpful</span></div>
+    </fieldset>
+    <label for="f-help">What helped most?<textarea id="f-help" required></textarea></label>
+    <label for="f-improve">What could be better?<textarea id="f-improve"></textarea></label>
+    <label class="check"><input type="checkbox" id="f-share"><span>It's OK to share my words on the Strong Ground website, with my first name only.</span></label>
+    <button type="submit">Send feedback</button>
+  </form>
+  <div class="thanks" id="thanks" hidden><b>Thank you.</b> Your feedback goes straight to Marquis.</div>
+</main>
+<script>
+document.getElementById('fb').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;document.getElementById('thanks').hidden=false;});
+</script>
+</body>
+</html>
