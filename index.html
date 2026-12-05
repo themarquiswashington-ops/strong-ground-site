@@ -2,12 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Strong Ground Instructional Consulting · Tutoring, Teacher Coaching and School Partnerships</title>
 <meta name="description" content="Strong Ground Instructional Consulting: online K–12 tutoring and homework help, 1:1 teacher coaching, live Academy sessions, and coaching partnerships for schools, led by Marquis Washington, a former teacher, principal and network leader with 11 years in K–12 schools.">
 <meta property="og:title" content="Strong Ground Instructional Consulting">
 <meta property="og:description" content="Online tutoring, teacher coaching and school partnerships. Grounded in experience. Focused on growth. Built to last.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://stronggroundic.com/">
+<link rel="canonical" href="https://stronggroundic.com/">
 <meta name="theme-color" content="#1D1F1C">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -602,7 +603,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 </style>
 
-<div class="draft"><div class="wrap">Online booking opens soon. To get started now, email <a href="mailto:stronggroundic@gmail.com" style="color:inherit;text-decoration:underline">stronggroundic@gmail.com</a>.</div></div>
+
 
 <header class="site">
   <div class="wrap">
@@ -1087,10 +1088,10 @@ function done(form,msg){const s=form.querySelector('.status')||form.parentElemen
 function fsSend(form,url,data,okMsg){const b=form.querySelector('button[type=submit]');const s=form.querySelector('.status')||form.parentElement.querySelector('.status');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Sending...'}
  fetch(url,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;done(form,okMsg)}).catch(()=>{s.textContent='Sorry, that didn\'t send. Please email stronggroundic@gmail.com.';s.hidden=false}).finally(()=>{if(b){b.disabled=false;b.textContent=b.dataset.t}})}
 document.querySelectorAll('[data-interest]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(f);
- fsSend(f,'https://formspree.io/f/xgayeold',{_subject:'Academy interest: '+(fd.get('name')||''),name:fd.get('name'),email:fd.get('email'),_replyto:fd.get('email'),role:fd.get('role'),sessions:fd.getAll('sessions').join(', '),times:fd.getAll('times').join(', '),topic:fd.get('topic')||''},"Thank you! You're on the list, and you'll hear first when registration opens.")}));
+ fsSend(f,'https://formspree.io/f/xgayeold',{_subject:'Academy interest: '+(fd.get('name')||''),name:fd.get('name'),email:fd.get('email'),role:fd.get('role'),sessions:fd.getAll('sessions').join(', '),times:fd.getAll('times').join(', '),topic:fd.get('topic')||''},"Thank you! You're on the list, and you'll hear first when registration opens.")}));
 const cf=document.getElementById('contact');
 cf.addEventListener('submit',e=>{e.preventDefault();const g=id=>(document.getElementById(id)||{}).value||'';
- fsSend(cf,'https://formspree.io/f/xyejykdd',{_subject:'Website message: '+g('c-role')+' · '+g('c-name'),name:g('c-name'),email:g('c-email'),_replyto:g('c-email'),about:g('c-role'),school_or_network:g('c-org'),message:g('c-msg')},"Thank you! Your message is on its way to Marquis. He replies within 24 hours.")});
+ fsSend(cf,'https://formspree.io/f/xyejykdd',{_subject:'Website message: '+g('c-role')+' · '+g('c-name'),name:g('c-name'),email:g('c-email'),about:g('c-role'),school_or_network:g('c-org'),message:g('c-msg')},"Thank you! Your message is on its way to Marquis. He replies within 24 hours.")});
 const days=document.getElementById('days'),slots=document.getElementById('slots'),confirmBtn=document.getElementById('confirm');
 const dayNames=[],dayWk=[];(function(){var d=new Date();for(var i=1;dayNames.length<5;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);dayNames.push(x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',',''));dayWk.push(x.getDay()===0||x.getDay()===6)}})();
 const WEEKDAY=["4:30 PM","5:30 PM","6:30 PM","7:30 PM"],WEEKEND=["10:00 AM","11:00 AM","1:00 PM","2:00 PM"];const LEAD=["9:00 AM","10:30 AM","1:00 PM","2:30 PM"];let times=WEEKDAY;
