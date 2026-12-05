@@ -1007,8 +1007,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 <div class="chat-pop" id="chat-pop" hidden>
   <b>Hi, I'm Marquis.</b>
   <p class="note">Questions about tutoring, coaching or pricing? Send a message and I'll reply here or by email.</p>
-  <label for="chat-in">Your message<input id="chat-in" placeholder="Type a message"></label>
-  <p class="note">Stand-in for tawk.to live chat.</p>
+  <p class="note">Chat is loading. If it doesn't open, email <a href="mailto:stronggroundic@gmail.com">stronggroundic@gmail.com</a> or use the message form below.</p>
 </div>
 
 <footer>
@@ -1107,7 +1106,8 @@ confirmBtn.onclick=()=>{const s=document.getElementById('book-status');const t=d
  const when=ac?'your seat in '+t.replace(/^Academy (\w+) Visible Feedback, Sun Jan 10 2027, /,'$1 (Sunday, January 10, ').replace(', $35',')'):`${py.q||/cycle/i.test(t)?'your first session, ':''}${pick.day} at ${pick.time} CT`;
  s.innerHTML=`<b>Last step: pay ${py.p} to hold ${when}.</b>${py.q?` On the payment page, set the quantity to ${py.q} sessions.`:''} <a class="btn btn-primary pay-btn" href="${py.u}" target="_blank" rel="noopener">Pay ${py.p} securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay or card. Prefer Zelle? Send a message and Marquis will share the details. ${ac?'Your Zoom link arrives by email before January 10.':'Marquis confirms your time and emails your Zoom link within 24 hours.'}</span>`;s.hidden=false};
 const cb=document.getElementById('chat-btn'),cp=document.getElementById('chat-pop');
-cb.onclick=()=>{cp.hidden=!cp.hidden;cb.setAttribute('aria-expanded',!cp.hidden)};
+window.sgOpenChat=function(){var T=window.Tawk_API;if(T&&typeof T.maximize==='function'){try{T.showWidget();T.maximize();cp.hidden=true;return}catch(e){}}cp.hidden=false;cb.setAttribute('aria-expanded','true')};
+cb.onclick=()=>{if(!cp.hidden){cp.hidden=true;cb.setAttribute('aria-expanded','false');return}sgOpenChat()};
 
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});els.forEach(function(e){io.observe(e)});})();
@@ -1135,7 +1135,7 @@ if(!seen()){setTimeout(function(){if(cp.hidden){g.hidden=false;mark()}},5000)}
 g.querySelector('.greet-x').addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)close()});
 g.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){close();var t=b.dataset.go;
- if(t==='chat'){cp.hidden=false;cb.setAttribute('aria-expanded','true');var i=document.getElementById('chat-in');if(i)i.focus();return;}
+ if(t==='chat'){sgOpenChat();return;}
  var tab=document.getElementById(t);if(tab){tab.click();document.getElementById('services').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}})});
 cb.addEventListener('click',function(){if(!g.hidden)close()});
 })();
@@ -1253,4 +1253,10 @@ cb.addEventListener('click',function(e){var v=sel.value,m=v.match(/^Homework hel
  var q=(+m[1])*(+m[2]),u=+m[1]>1?'https://buy.stripe.com/00w9AT88V6PbdPp2EY83C01':'https://buy.stripe.com/fZu6oHdtfehDfXxcfy83C00';
  st.innerHTML='<b>Pay '+m[3]+' for your package.</b> On the payment page, set the quantity to '+q+' sessions. <a class="btn btn-primary pay-btn" href="'+u+'" target="_blank" rel="noopener">Pay '+m[3]+' securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay or card. After you pay, Marquis emails you within 24 hours to set your weekly days and times, with one Zoom link for every session.</span>';st.hidden=false},true);
 sel.addEventListener('change',function(){setTimeout(upd,0)});document.addEventListener('click',function(e){if(e.target.closest('[data-book],#c-book'))setTimeout(upd,10)});setTimeout(upd,20);})();
+</script>
+<script>
+var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();
+Tawk_API.onLoad=function(){Tawk_API.hideWidget()};
+Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget()};
+(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b145995ba0e643cb8d40eae/1k93nrs3k';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
 </script>
