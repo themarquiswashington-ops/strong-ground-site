@@ -602,6 +602,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.lr-grid{grid-template-columns:1fr}}
 footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 .about-head .desk{display:block;font-family:Outfit,system-ui,sans-serif;font-weight:400;font-style:italic;font-size:1rem;letter-spacing:.02em;color:#D9A273;margin-bottom:.3em}
+.to-top{position:fixed;left:calc(20px + env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;width:48px;height:48px;border-radius:50%;border:0;background:#B8753E;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:#9E6232}.to-top:focus-visible{outline:3px solid #F6F7F4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 </style>
 
 
@@ -1005,6 +1009,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
     <button type="button" data-go="chat">Ask a question</button>
   </div>
 </div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <button class="chat" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat-pop">Chat with Marquis</button>
 <div class="chat-pop" id="chat-pop" hidden>
   <b>Hi, I'm Marquis.</b>
@@ -1262,3 +1267,4 @@ Tawk_API.onLoad=function(){Tawk_API.hideWidget()};
 Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget()};
 (function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b145995ba0e643cb8d40eae/1k93nrs3k';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
 </script>
+<script>(function(){var b=document.getElementById('to-top');if(!b)return;var f=function(){b.classList.toggle('show',window.scrollY>600)};window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});var h=document.querySelector('header a,header button');if(h)h.focus({preventScroll:true});});})();</script>
