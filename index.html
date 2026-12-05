@@ -981,7 +981,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
             <select id="c-role" required><option value="" selected disabled>Choose one</option><option value="Parent or family member">Parent: free tutoring plan</option><option value="Parent question">Parent: another question</option><option>Teacher</option><option>School leader</option><option>Network or district leader</option><option value="Feedback">Feedback on a session</option><option>Other</option></select>
           </label>
           <label for="c-msg">How can Strong Ground help?<textarea id="c-msg" required placeholder="Parents: tell us the subject, grade and what you've noticed at home."></textarea></label>
-          <label for="c-file">Attach work (parents: your child's most recent graded work or test · teachers: your pre-work)<input id="c-file" type="file" multiple accept="image/*,.pdf,.doc,.docx"></label>
+          <p class="note"><b>Sending work?</b> After you send this message, you'll get an email from Marquis. Reply to it with a photo of your child's most recent graded work or test, or with your pre-work if you're a teacher.</p>
           <p class="note">Student work is used only to support that child or teacher.</p>
           <p class="note">Had a session? <a href="feedback.html">Leave feedback</a>. It takes 2 minutes.</p>
           <button class="btn btn-primary" type="submit">Send message</button>
@@ -1085,9 +1085,13 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
   tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
 }));
 function done(form,msg){const s=form.querySelector('.status')||form.parentElement.querySelector('.status');s.textContent=msg;s.hidden=false;form.reset()}
-document.querySelectorAll('[data-interest]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();done(f,"Preview only: on the live site this saves your email.")}));
+function fsSend(form,url,data,okMsg){const b=form.querySelector('button[type=submit]');const s=form.querySelector('.status')||form.parentElement.querySelector('.status');if(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Sending...'}
+ fetch(url,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(data)}).then(r=>{if(!r.ok)throw 0;done(form,okMsg)}).catch(()=>{s.textContent='Sorry, that didn\'t send. Please email stronggroundic@gmail.com.';s.hidden=false}).finally(()=>{if(b){b.disabled=false;b.textContent=b.dataset.t}})}
+document.querySelectorAll('[data-interest]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(f);
+ fsSend(f,'https://formspree.io/f/xgayeold',{_subject:'Academy interest: '+(fd.get('name')||''),name:fd.get('name'),email:fd.get('email'),_replyto:fd.get('email'),role:fd.get('role'),sessions:fd.getAll('sessions').join(', '),times:fd.getAll('times').join(', '),topic:fd.get('topic')||''},"Thank you! You're on the list, and you'll hear first when registration opens.")}));
 const cf=document.getElementById('contact');
-cf.addEventListener('submit',e=>{e.preventDefault();done(cf,"Preview only: on the live site this message goes to Marquis.")});
+cf.addEventListener('submit',e=>{e.preventDefault();const g=id=>(document.getElementById(id)||{}).value||'';
+ fsSend(cf,'https://formspree.io/f/xyejykdd',{_subject:'Website message: '+g('c-role')+' · '+g('c-name'),name:g('c-name'),email:g('c-email'),_replyto:g('c-email'),about:g('c-role'),school_or_network:g('c-org'),message:g('c-msg')},"Thank you! Your message is on its way to Marquis. He replies within 24 hours.")});
 const days=document.getElementById('days'),slots=document.getElementById('slots'),confirmBtn=document.getElementById('confirm');
 const dayNames=[],dayWk=[];(function(){var d=new Date();for(var i=1;dayNames.length<5;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);dayNames.push(x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',',''));dayWk.push(x.getDay()===0||x.getDay()===6)}})();
 const WEEKDAY=["4:30 PM","5:30 PM","6:30 PM","7:30 PM"],WEEKEND=["10:00 AM","11:00 AM","1:00 PM","2:00 PM"];const LEAD=["9:00 AM","10:30 AM","1:00 PM","2:30 PM"];let times=WEEKDAY;

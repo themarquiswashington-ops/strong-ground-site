@@ -76,7 +76,11 @@ button:hover{background:var(--copper)}
   <div class="thanks" id="thanks" hidden><b>Thank you.</b> Your feedback goes straight to Marquis.</div>
 </main>
 <script>
-document.getElementById('fb').addEventListener('submit',function(e){e.preventDefault();this.hidden=true;document.getElementById('thanks').hidden=false;});
+document.getElementById('fb').addEventListener('submit',function(e){e.preventDefault();var f=this,btn=f.querySelector('button'),g=function(i){return document.getElementById(i).value},r=f.querySelector('input[name=rate]:checked');
+btn.disabled=true;btn.textContent='Sending...';
+fetch('https://formspree.io/f/xpprzqjn',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Session feedback: '+g('f-svc')+' · '+(r?r.value:'')+'/5',first_name:g('f-name'),service:g('f-svc'),rating:r?r.value:'',helped_most:g('f-help'),could_be_better:g('f-improve'),ok_to_share:document.getElementById('f-share').checked?'Yes':'No'})})
+.then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false})
+.catch(function(){btn.disabled=false;btn.textContent='Send feedback';var m=document.getElementById('fb-err');if(!m){m=document.createElement('p');m.id='fb-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
 </script>
 </body>
 </html>
