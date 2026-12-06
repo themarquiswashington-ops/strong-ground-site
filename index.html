@@ -629,6 +629,9 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 @media (max-width:860px){.wp-grid{grid-template-columns:1fr}.wp{padding:16px 12px}.wp th,.wp td{padding:8px 5px;font-size:.92rem}}
 .refer{margin:18px 0 0;padding:12px 16px;border-radius:10px;background:var(--green-soft);border-left:3px solid var(--copper)}
 .opt{font-weight:400;color:var(--muted)}
+.book-grid.book-only{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
+.book-grid.book-only #contact{display:none}
+.ask-first{display:none;margin-top:14px}.book-grid.book-only .ask-first{display:block}
 </style>
 
 
@@ -1026,6 +1029,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
           <div class="slots" id="slots"></div>
           <button class="btn btn-primary" id="confirm" type="button" disabled>Choose a time</button>
           <p class="status" id="book-status" hidden></p>
+          <p class="note ask-first">Have a question first? <a href="#contact" id="show-msg">Send Marquis a message</a>.</p>
           <div id="cal-wrap" hidden><div id="cal-embeds"></div><p class="note cal-fallback">Calendar not loading? <a id="cal-open" href="https://cal.com/stronggroundic" target="_blank" rel="noopener">Open the booking page</a>.</p></div>
           <p class="zoom-note"><b>Sessions are on Zoom</b> (Google Meet available on request). Your join link arrives in your confirmation email and calendar invite. Times show in your own time zone.</p>
           <p class="note">Paid sessions are paid when you book, by Apple Pay, Google Pay, Cash App Pay or card. Cancel at least one business day ahead for a full refund. Schools receive an invoice, and a 50% deposit holds their dates.</p>
@@ -1326,3 +1330,6 @@ Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget()};
 (function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6b145995ba0e643cb8d40eae/1k93nrs3k';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
 </script>
 <script>(function(){var b=document.getElementById('to-top');if(!b)return;var f=function(){b.classList.toggle('show',window.scrollY>600)};window.addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});var h=document.querySelector('header a,header button');if(h)h.focus({preventScroll:true});});})();</script>
+<script>(function(){var g=document.querySelector('.book-grid');if(!g)return;
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+if(h==='#book')g.classList.add('book-only');else if(h==='#contact')g.classList.remove('book-only');},true);})();</script>
