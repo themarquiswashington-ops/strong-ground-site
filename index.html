@@ -357,7 +357,7 @@ footer a.yt:hover{text-decoration:underline}
 
 .calc{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px}
 .calc h3{font-size:1.35rem;margin-bottom:16px}
-.calc-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:20px 28px;align-items:start}
+.calc-grid{display:grid;grid-template-columns:auto auto 1fr 1fr;gap:20px 28px;align-items:start}
 .calc fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .calc legend{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:600;color:var(--copper-ink);margin-bottom:8px;padding:0;width:100%}
 .calc label{position:relative}
@@ -616,6 +616,19 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
 .soft-launch{background:#9E6232;color:#fff;font-family:Outfit,system-ui,sans-serif;font-size:.95rem;line-height:1.45;text-align:center;padding:10px 16px}
 .soft-launch b{font-weight:600}.soft-launch a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.week-prices{margin-top:32px}.week-prices h3{font-size:1.35rem;margin-bottom:14px}
+.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.wp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.wp h4{font-size:1.15rem;margin:0 0 6px}.wp-line{margin:0 0 14px;color:var(--ink)}
+.wp table{width:100%;border-collapse:collapse;font-size:.98rem}
+.wp th,.wp td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.wp thead th{font-family:var(--f-label);font-size:.78rem;font-weight:600;color:var(--muted);text-transform:none}
+.wp tbody th{font-weight:600;white-space:nowrap}.wp td{font-weight:600}
+.wp td .was{display:block;margin:0;font-size:.85rem}
+.wp-note{margin:10px 0 0;color:var(--muted);font-size:.93rem}
+@media (max-width:860px){.wp-grid{grid-template-columns:1fr}.wp{padding:16px 12px}.wp th,.wp td{padding:8px 5px;font-size:.92rem}}
+.refer{margin:18px 0 0;padding:12px 16px;border-radius:10px;background:var(--green-soft);border-left:3px solid var(--copper)}
+.opt{font-weight:400;color:var(--muted)}
 </style>
 
 
@@ -727,14 +740,39 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
         <div class="svc-banner"><span class="eyebrow">For parents &amp; families</span><h3>Three ways to help your family</h3><ul class="facts"><li><small>Tutoring</small><b>A plan to build a strong academic foundation, one skill at a time</b></li><li><small>Homework help</small><b>Takes the stress out of homework time. No plan needed.</b></li><li><small>Free for parents</small><b>Homework tips, guides and videos. More coming soon.</b></li></ul></div>
         <p class="panel-intro"><b>Tutoring</b> closes a gap: it starts from your child's real schoolwork and follows a written plan to build a skill. <b>Homework help</b> works through tonight's homework with understanding. Both are online, 1:1 with Marquis. Not sure which one fits? Send the work, and Marquis will tell you.</p>
         <p class="panel-intro"><b>All grades K–12, all subjects,</b> including ACT and SAT prep. Specialties: K–8 reading, writing and math, and test prep.</p>
-        <details class="qa"><summary>Quick answers</summary><dl><dt>What grades and subjects?</dt><dd>All grades K–12 and all subjects, including ACT and SAT prep. Marquis specializes in K–8 reading, writing and math, and in test prep.</dd><dt>What if we need to reschedule?</dt><dd>It's free with at least 24 hours' notice. A missed session without notice counts as a session.</dd><dt>What does my child need?</dt><dd>A laptop or tablet with a camera, and a quiet space. The Zoom link stays the same every session, and no Zoom account is needed.</dd><dt>How do we send the homework for Homework Help?</dt><dd>Reply to your booking confirmation email with a photo or file of the assignment before the session.</dd><dt>Is my child's work kept private?</dt><dd>Yes. It is used only to support your child.</dd></dl></details>
+        <details class="qa"><summary>Quick answers</summary><dl><dt>What grades and subjects?</dt><dd>All grades K–12 and all subjects, including ACT and SAT prep. Marquis specializes in K–8 reading, writing and math, and in test prep.</dd><dt>What times are open?</dt><dd>Weekdays at 6 and 7 AM, and at 2:30, 4:30, 5:30, 7:30, 8:30 and 9:30 PM. Weekends from 10 AM to 5 PM. Sessions start on the hour or half hour.</dd><dt>Can brothers and sisters come?</dt><dd>Yes. For tutoring, each child gets their own session, and brothers and sisters are half price when you book 2 or more days a week. For homework help, up to 2 children share one $25 session and take turns, and 3 children are $35.</dd><dt>What if we need to reschedule?</dt><dd>It's free with at least 24 hours' notice. A missed session without notice counts as a session.</dd><dt>What does my child need?</dt><dd>A laptop or tablet with a camera, and a quiet space. The Zoom link stays the same every session, and no Zoom account is needed.</dd><dt>How do we send the homework for Homework Help?</dt><dd>Reply to your booking confirmation email with a photo or file of the assignment before the session.</dd><dt>Is my child's work kept private?</dt><dd>Yes. It is used only to support your child.</dd></dl></details>
         <div class="cards" data-cards="tutoring,homework"></div>
+        <div class="week-prices">
+          <h3>What it costs each week</h3>
+          <div class="wp-grid">
+            <div class="wp">
+              <h4>Tutoring</h4>
+              <p class="wp-line">Book 2 or more days a week and save. Brothers and sisters are half price.</p>
+              <table><thead><tr><th scope="col">Children</th><th scope="col">1 day a week</th><th scope="col">2 days a week</th><th scope="col">3 days a week</th></tr></thead>
+              <tbody><tr><th scope="row">1 child</th><td>$45</td><td><span class="was">$90</span>$75</td><td><span class="was">$135</span>$112.50</td></tr>
+              <tr><th scope="row">2 children</th><td>$90</td><td><span class="was">$180</span>$112.50</td><td><span class="was">$270</span>$168.75</td></tr></tbody></table>
+              <p class="wp-note">Each child gets their own session.</p>
+            </div>
+            <div class="wp">
+              <h4>Homework help</h4>
+              <p class="wp-line">Brothers and sisters join the same session. Book 2 or more days and save.</p>
+              <table><thead><tr><th scope="col">Children</th><th scope="col">1 day a week</th><th scope="col">2 days a week</th><th scope="col">3 days a week</th></tr></thead>
+              <tbody><tr><th scope="row">1 or 2 children</th><td>$25</td><td><span class="was">$50</span>$40</td><td><span class="was">$75</span>$60</td></tr>
+              <tr><th scope="row">3 children</th><td>$35</td><td><span class="was">$70</span>$60</td><td><span class="was">$105</span>$90</td></tr></tbody></table>
+              <p class="wp-note">Children take turns in one shared session.</p>
+            </div>
+          </div>
+          <p class="refer"><b>Tell a friend.</b> When they book, you both get $10 off.</p>
+        </div>
         <div class="calc" id="price-calc">
           <h3>Find your price</h3>
           <div class="calc-grid">
             <fieldset><legend>Service</legend>
               <label><input type="radio" name="c-svc" value="tutoring" checked><span>Tutoring</span></label>
               <label><input type="radio" name="c-svc" value="homework"><span>Homework help</span></label>
+            </fieldset>
+            <fieldset><legend>Children</legend>
+              <label><input type="radio" name="c-kids" value="1" checked><span>1</span></label><label><input type="radio" name="c-kids" value="2"><span>2</span></label><label><input type="radio" name="c-kids" value="3"><span>3</span></label>
             </fieldset>
             <fieldset><legend>Days a week</legend>
               <label><input type="radio" name="c-days" value="1" checked><span>1</span></label><label><input type="radio" name="c-days" value="2"><span>2</span></label><label><input type="radio" name="c-days" value="3"><span>3</span></label><label><input type="radio" name="c-days" value="4"><span>4</span></label><label><input type="radio" name="c-days" value="5"><span>5</span></label>
@@ -745,7 +783,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
           </div>
           <div class="calc-out" aria-live="polite"><b id="c-total">$180</b><span id="c-detail">4 sessions at $45 each</span><em id="c-save" hidden></em><small id="c-later" hidden></small><a class="btn btn-primary calc-book" href="#book" id="c-book">Book this package &rarr;</a></div>
           <div class="calc-steps" id="c-steps"><b>Tutoring starts with a free plan.</b><ol><li>Send your child's work.</li><li>Marquis reviews it and shares a plan with his suggested days and weeks, by email, phone or Zoom.</li><li>Say yes only if you agree, to his suggestion or a package you choose to fit your budget. Marquis sends a secure payment link: pay by Apple Pay, Google Pay, Cash App Pay, card or Zelle.</li></ol><span>The "later" price helps you plan ahead. You pay nothing until you say yes.</span></div>
-          <p class="note">Founding family rates for families who sign up by December 31, 2026. After that, tutoring is $65 a session and homework help is $45. All sessions are online and 1:1, paid before the first session.</p>
+          <p class="note">Founding family rates for families who sign up by December 31, 2026. After that, tutoring is $65 a session and homework help is $45. All sessions are online with Marquis and paid before the first session.</p>
         </div>
         <div class="how-block cycle" id="tutoring">
       <div class="section-head">
@@ -766,7 +804,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
         <li><span class="week">Free</span><b>Find the gap</b><span>Marquis does the assignment himself, compares it with your child's work, and names the missing ideas and skills against the standard.</span></li>
         <li><span class="week">Free</span><b>Get a plan</b><span>An individual plan for your child, with goals for each week, shared by email, phone or Zoom. Say yes only if you agree, and adjust how long the plan runs if you need to.</span></li>
             <li><span class="week">Before sessions</span><b>Set your schedule</b><span>Together you choose recurring days and times that work for your family. Pay through a secure link to hold your spot. You get one calendar invite with a Zoom link that stays the same for every session.</span></li>
-        <li><span class="week">Sessions</span><b>Tutoring begins</b><span>Your child opens the same Zoom link each time on a laptop or tablet. No Zoom account needed. 45–75 minutes: greeting, materials, a distraction-free space, then your child does the heavy lifting. Each session shapes the next.</span></li>
+        <li><span class="week">Sessions</span><b>Tutoring begins</b><span>Your child opens the same Zoom link each time on a laptop or tablet. No Zoom account needed. 50 minutes: greeting, materials, a distraction-free space, then your child does the heavy lifting. Each session shapes the next.</span></li>
         <li><span class="week">End of plan</span><b>See the progress</b><span>A final check on the skill shows what your child gained, and Marquis shares what comes next, if anything.</span></li>
       </ol>
       <p class="note" style="margin-top:16px">Marquis checks his diagnosis with an AI thought partner and researches proven approaches. Every decision about your child's plan is his.</p>
@@ -970,7 +1008,8 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
             <select id="b-type">
               <option value="" selected disabled>Choose one</option>
               <option value="Free discovery call (30 min)">Free discovery call (30 min) · school and district leaders</option>
-              <option value="Homework help session, $25 founding rate">Homework help session · $25 founding rate</option>
+              <option value="Homework help session, $25 founding rate">Homework help · 1 or 2 children · $25 a session</option>
+              <option value="Homework help session, 3 children, $35">Homework help · 3 children · $35 a session</option>
               <option value="Teacher Coaching, $40">Teacher Coaching (1:1 lesson prep) · $40</option>
                             <option value="Coaching cycle, 1 month, $300">Coaching cycle · 1 month · $300</option>
               <option value="Coaching cycle, 2 months, $560">Coaching cycle · 2 months · $560</option>
@@ -999,6 +1038,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
           <label for="c-role">What's this about?
             <select id="c-role" required><option value="" selected disabled>Choose one</option><option value="Parent or family member">Parent: free tutoring plan</option><option value="Parent question">Parent: another question</option><option>Teacher</option><option>School leader</option><option>Network or district leader</option><option value="Feedback">Feedback on a session</option><option>Other</option></select>
           </label>
+          <label for="c-ref">Who referred you to Strong Ground? <span class="opt">(optional)</span><input id="c-ref" autocomplete="off"></label>
           <label for="c-msg">How can Strong Ground help?<textarea id="c-msg" required placeholder="Parents: tell us the subject, grade and what you've noticed at home."></textarea></label>
           <p class="note"><b>Sending work?</b> After you send this message, you'll get an email from Marquis. Reply to it with a photo of your child's most recent graded work or test, or with your pre-work if you're a teacher.</p>
           <p class="note">Student work is used only to support that child or teacher.</p>
@@ -1043,12 +1083,12 @@ const KRAFT_SHORT = 'The same coaching study as the partnership: <a href="https:
 const KRAFT = '<a href="https://doi.org/10.3102/0034654318759268" target="_blank" rel="noopener">Kraft, Blazar &amp; Hogan (2018), <i>Review of Educational Research</i></a>: across 60 causal studies, coaching improved instruction by 0.49 standard deviations and student achievement by 0.18.';
 const NICKOW = '<a href="https://doi.org/10.3102/00028312231208687" target="_blank" rel="noopener">Nickow, Oreopoulos &amp; Quan (2024), <i>American Educational Research Journal</i></a>: across 89 randomized studies, tutoring raised learning by 0.29 standard deviations, with the largest effects when tutors are teachers or trained paraprofessionals.';
 const SERVICES = {
-  tutoring:{tier:"Builds a skill over time",name:"1:1 Tutoring",price:'<span class="was">$65</span>$45 a session<small>$37.50 a session at 2 or more days a week. 45–75 minutes.</small>',
-    gets:["Free first step: send recent work, get a written skill plan, shared by email, phone or Zoom","A plan that targets the skill your child is missing, with a timeline","Online sessions of 45–75 minutes, 1:1 with Marquis","Your child does the heavy lifting; every session plans the next"],
+  tutoring:{tier:"Builds a skill over time",name:"1:1 Tutoring",price:'<span class="was">$65</span>$45 a session<small>$37.50 a session at 2 or more days a week. Brothers and sisters are half price. 50 minutes.</small>',
+    gets:["Free first step: send recent work, get a written skill plan, shared by email, phone or Zoom","A plan that targets the skill your child is missing, with a timeline","Online sessions of 50 minutes, 1:1 with Marquis","Your child does the heavy lifting; every session plans the next"],
     why:"Most tutoring starts with a generic test. Your child's real assignment shows the exact idea or step that's missing, so no session is wasted.",
     research:NICKOW,cta:"Send your child's work"},
-  homework:{tier:"No plan needed",name:"Homework Help",price:'<span class="was">$45</span>$25 a session<small>$20 a session at 2 or more days a week. Up to 45 minutes.</small>',
-    gets:["No plan or assessment needed: your child sends the work, and we both log on","A live 1:1 session of up to 45 minutes to work through as much of the homework as time allows","Your child does the thinking. Marquis gives examples, hints and step-by-step support, using many tools, but never gives the answers or does the work for them","An honest heads-up: if a missing skill or several assignments slow things down, it may not all get finished in one session, and Marquis will tell you if tutoring would help"],
+  homework:{tier:"No plan needed",name:"Homework Help",price:'<span class="was">$45</span>$25 a session<small>For 1 or 2 children. $20 a session at 2 or more days a week. Brothers and sisters join the same session. 50 minutes.</small>',
+    gets:["No plan or assessment needed: your child sends the work, and we both log on","A live 50-minute session to work through as much of the homework as time allows","Your child does the thinking. Marquis gives examples, hints and step-by-step support, using many tools, but never gives the answers or does the work for them","An honest heads-up: if a missing skill or several assignments slow things down, it may not all get finished in one session, and Marquis will tell you if tutoring would help"],
     why:"Parents tell me homework time is one of the most stressful parts of the day. Some nights a child doesn't need a long-term plan, just help with the assignment in front of them, and every family should be able to afford that.",
     research:'',cta:"Book homework help",book:"Homework help session, $25 founding rate"},
   tcoach:{tier:"1:1 lesson prep",name:"Teacher Coaching",price:"$40 a session<small>60 minutes, online.</small>",
@@ -1110,7 +1150,7 @@ document.querySelectorAll('[data-interest]').forEach(f=>f.addEventListener('subm
  fsSend(f,'https://formspree.io/f/xgayeold',{_subject:'Academy interest: '+(fd.get('name')||''),name:fd.get('name'),email:fd.get('email'),role:fd.get('role'),sessions:fd.getAll('sessions').join(', '),times:fd.getAll('times').join(', '),topic:fd.get('topic')||''},"Thank you! You're on the list, and you'll hear first when registration opens.")}));
 const cf=document.getElementById('contact');
 cf.addEventListener('submit',e=>{e.preventDefault();const g=id=>(document.getElementById(id)||{}).value||'';
- fsSend(cf,'https://formspree.io/f/xyejykdd',{_subject:'Website message: '+g('c-role')+' · '+g('c-name'),name:g('c-name'),email:g('c-email'),about:g('c-role'),school_or_network:g('c-org'),message:g('c-msg')},"Thank you! Your message is on its way to Marquis. He replies within 24 hours.")});
+ fsSend(cf,'https://formspree.io/f/xyejykdd',{_subject:'Website message: '+g('c-role')+' · '+g('c-name'),name:g('c-name'),email:g('c-email'),about:g('c-role'),school_or_network:g('c-org'),referred_by:g('c-ref'),message:g('c-msg')},"Thank you! Your message is on its way to Marquis. He replies within 24 hours.")});
 const days=document.getElementById('days'),slots=document.getElementById('slots'),confirmBtn=document.getElementById('confirm');
 const dayNames=[],dayWk=[];(function(){var d=new Date();for(var i=1;dayNames.length<5;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);dayNames.push(x.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}).replace(',',''));dayWk.push(x.getDay()===0||x.getDay()===6)}})();
 const WEEKDAY=["4:30 PM","5:30 PM","6:30 PM","7:30 PM"],WEEKEND=["10:00 AM","11:00 AM","1:00 PM","2:00 PM"];const LEAD=["9:00 AM","10:30 AM","1:00 PM","2:30 PM"];let times=WEEKDAY;
@@ -1136,10 +1176,12 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var P={tutoring:[45,37.5],homework:[25,20]};
 function m(x){return '$'+(Math.round(x*100)/100).toLocaleString('en-US',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2})}
 function v(n){return c.querySelector('input[name='+n+']:checked').value}
-function upd(){var p=P[v('c-svc')],d=+v('c-days'),w=+v('c-weeks'),n=d*w,per=d>1?p[1]:p[0],tot=per*n,save=(p[0]-per)*n,tu0=v('c-svc')==='tutoring';
-document.getElementById('c-total').dataset.pkg=m(tot);var sess=n+' session'+(n>1?'s':'')+' at '+m(per)+' each',lt=document.getElementById('c-later'),e=document.getElementById('c-save');
-if(tu0){document.getElementById('c-total').textContent='$0';document.getElementById('c-detail').textContent='today for your free plan';e.hidden=true;lt.hidden=false;lt.textContent='Later, if you book '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+': '+m(tot)+' ('+sess+(save>0?', you save '+m(save):'')+')';}
-else{lt.hidden=true;document.getElementById('c-total').textContent=m(tot);document.getElementById('c-detail').textContent=sess;if(save>0){e.hidden=false;e.textContent='You save '+m(save)+' with this package'}else{e.hidden=true}}
+function wk(s,d,k){if(s==='tutoring')return d>1?d*(37.5+18.75*(k-1)):45*k;return d*(k<3?(d>1?20:25):(d>1?30:35))}
+function reg(s,d,k){return s==='tutoring'?45*k*d:d*(k<3?25:35)}
+function upd(){var s=v('c-svc'),k=+v('c-kids'),d=+v('c-days'),w=+v('c-weeks'),per=wk(s,d,k),tot=per*w,save=(reg(s,d,k)-per)*w,tu0=s==='tutoring',kids=k+(k>1?' children':' child');
+document.getElementById('c-total').dataset.pkg=m(tot);var sess=w+' week'+(w>1?'s':'')+' at '+m(per)+' a week',lt=document.getElementById('c-later'),e=document.getElementById('c-save');
+if(tu0){document.getElementById('c-total').textContent='$0';document.getElementById('c-detail').textContent='today for your free plan';e.hidden=true;lt.hidden=false;lt.textContent='Later, if you book '+kids+', '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+': '+m(tot)+' ('+sess+(save>0?', you save '+m(save):'')+')';}
+else{lt.hidden=true;document.getElementById('c-total').textContent=m(tot);document.getElementById('c-detail').textContent=kids+', '+sess;if(save>0){e.hidden=false;e.textContent='You save '+m(save)+' with this package'}else{e.hidden=true}}
 var tu=v('c-svc')==='tutoring',bk=document.getElementById('c-book');document.getElementById('c-steps').hidden=!tu;bk.innerHTML=tu?'Start with a free plan &rarr;':'Book this package &rarr;';bk.setAttribute('href',tu?'#contact':'#book');}
 c.addEventListener('change',upd);upd();})();
 
@@ -1169,9 +1211,9 @@ document.addEventListener('click',function(e){var a=e.target.closest('[data-book
 sel.addEventListener('change',function(){if(!sel.selectedOptions[0].dataset.pkg)plain();});
 var cbk=document.getElementById('c-book');if(cbk)cbk.addEventListener('click',function(){
  var c=document.getElementById('price-calc');function v(n){return c.querySelector('input[name='+n+']:checked').value}
- var svc=v('c-svc')==='tutoring'?'Tutoring':'Homework help',d=+v('c-days'),w=+v('c-weeks'),tot=document.getElementById('c-total').dataset.pkg;
- var label=svc+' · '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+' · '+tot;
- if(svc==='Tutoring'){var r=document.getElementById('c-role'),ms=document.getElementById('c-msg');if(r){r.value='Parent or family member';r.dispatchEvent(new Event('change'))}if(ms&&!ms.value)ms.value='I would like a free tutoring plan. I am thinking about '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+' ('+tot+'). Subject and grade: ';return;}
+ var svc=v('c-svc')==='tutoring'?'Tutoring':'Homework help',k=+v('c-kids'),d=+v('c-days'),w=+v('c-weeks'),tot=document.getElementById('c-total').dataset.pkg,kids=k+(k>1?' children':' child');
+ var label=svc+' · '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+' · '+kids+' · '+tot;
+ if(svc==='Tutoring'){var r=document.getElementById('c-role'),ms=document.getElementById('c-msg');if(r){r.value='Parent or family member';r.dispatchEvent(new Event('change'))}if(ms&&!ms.value)ms.value='I would like a free tutoring plan for '+kids+'. I am thinking about '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+' ('+tot+'). Subject and grade: ';return;}
  choose(label,label);
  note.hidden=false;note.textContent='Your package: '+label+'. Pay for the package below, and Marquis emails you within 24 hours to set your weekly days and times.';});
 })();
@@ -1259,19 +1301,21 @@ if(!v)return;r.value=v;r.dispatchEvent(new Event('change'));if(!m.value)m.value=
 (function(C,A,L){var p=function(a,ar){a.q.push(ar)};var d=C.document;C.Cal=C.Cal||function(){var cal=C.Cal;var ar=arguments;if(!cal.loaded){cal.ns={};cal.q=cal.q||[];d.head.appendChild(d.createElement("script")).src=A;cal.loaded=true}if(ar[0]===L){var api=function(){p(api,arguments)};var namespace=ar[1];api.q=api.q||[];if(typeof namespace==="string"){cal.ns[namespace]=cal.ns[namespace]||api;p(cal.ns[namespace],ar);p(cal,["initNamespace",namespace])}else p(cal,ar);return}p(cal,ar)}})(window,"https://app.cal.com/embed/embed.js","init");
 (function(){var USER='stronggroundic',sel=document.getElementById('b-type'),wrap=document.getElementById('cal-wrap'),box=document.getElementById('cal-embeds'),open=document.getElementById('cal-open'),
 days=document.getElementById('days'),slots=document.getElementById('slots'),cb=document.getElementById('confirm'),st=document.getElementById('book-status'),made={};
-function slug(v){if(/^Free discovery/.test(v))return'discovery';if(/^Homework help session/.test(v))return'homework-help';if(/^Teacher Coaching/.test(v))return'teacher-coaching';
+var CAL3=false; /* set true once Cal.com event homework-help-3-children exists */
+var HH3=['https://buy.stripe.com/dRmaEX3SFc9v8v57Zi83C0a','https://buy.stripe.com/8x2cN5bl72yV3aLa7q83C0b'];
+function slug(v){if(/^Free discovery/.test(v))return'discovery';if(/^Homework help session, 3 children/.test(v))return CAL3?'homework-help-3-children':null;if(/^Homework help session/.test(v))return'homework-help';if(/^Teacher Coaching/.test(v))return'teacher-coaching';
  if(/^Coaching cycle, 1 month/.test(v))return'coaching-cycle-1';if(/^Coaching cycle, 2 months/.test(v))return'coaching-cycle-2';if(/^Coaching cycle, 3 months/.test(v))return'coaching-cycle-3-months';return null}
 function show(sl){[].forEach.call(box.children,function(x){x.hidden=x.dataset.slug!==sl});
  if(!made[sl]){made[sl]=1;var el=document.createElement('div');el.dataset.slug=sl;el.id='cal-'+sl;box.appendChild(el);
   try{Cal('init',sl,{origin:'https://cal.com'});Cal.ns[sl]('inline',{elementOrSelector:'#cal-'+sl,calLink:USER+'/'+sl,layout:'month_view'});
   Cal.ns[sl]('ui',{cssVarsPerTheme:{light:{'cal-brand':'#2E3B32'},dark:{'cal-brand':'#B8753E'}},hideEventTypeDetails:false,layout:'month_view'})}catch(e){}}
  open.href='https://cal.com/'+USER+'/'+sl}
-function upd(){var v=sel.value,sl=slug(v),pkg=/^Homework help · /.test(v);
+function upd(){var v=sel.value,sl=slug(v),pkg=/^Homework help · /.test(v)||(!sl&&/^Homework help session, 3 children/.test(v));
  if(!v){wrap.hidden=true;days.hidden=true;slots.hidden=true;cb.hidden=true;st.hidden=true;return}
  wrap.hidden=!sl;days.hidden=!!sl||pkg||/^Academy/.test(v);slots.hidden=days.hidden;cb.hidden=!!sl;if(sl){st.hidden=true;show(sl)}
  if(pkg){cb.disabled=false;cb.textContent='Continue to payment'}}
-cb.addEventListener('click',function(e){var v=sel.value,m=v.match(/^Homework help · (\d) days? a week for (\d) weeks? · (\$[\d,]+)/);if(!m)return;e.stopImmediatePropagation();
- var q=(+m[1])*(+m[2]),u=+m[1]>1?'https://buy.stripe.com/00w9AT88V6PbdPp2EY83C01':'https://buy.stripe.com/fZu6oHdtfehDfXxcfy83C00';
+cb.addEventListener('click',function(e){var v=sel.value;if(!slug(v)&&/^Homework help session, 3 children/.test(v)){e.stopImmediatePropagation();st.innerHTML='<b>Pay $35 for one shared session for 3 children.</b> <a class="btn btn-primary pay-btn" href="'+HH3[0]+'" target="_blank" rel="noopener">Pay $35 securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay or card. After you pay, Marquis emails you within 24 hours to set your day and time, with your Zoom link.</span>';st.hidden=false;return}var m=v.match(/^Homework help · (\d) days? a week for (\d) weeks? · (\d) child(?:ren)? · (\$[\d,.]+)/);if(!m)return;e.stopImmediatePropagation();
+ var q=(+m[1])*(+m[2]),three=+m[3]>2,u=three?(+m[1]>1?HH3[1]:HH3[0]):(+m[1]>1?'https://buy.stripe.com/00w9AT88V6PbdPp2EY83C01':'https://buy.stripe.com/fZu6oHdtfehDfXxcfy83C00');m[3]=m[4];
  st.innerHTML='<b>Pay '+m[3]+' for your package.</b> On the payment page, set the quantity to '+q+' sessions. <a class="btn btn-primary pay-btn" href="'+u+'" target="_blank" rel="noopener">Pay '+m[3]+' securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay or card. After you pay, Marquis emails you within 24 hours to set your weekly days and times, with one Zoom link for every session.</span>';st.hidden=false},true);
 sel.addEventListener('change',function(){setTimeout(upd,0)});document.addEventListener('click',function(e){if(e.target.closest('[data-book],#c-book'))setTimeout(upd,10)});setTimeout(upd,20);})();
 </script>
