@@ -1021,6 +1021,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
               <option value="Academy PS101 Visible Feedback, Sun Jan 10 2027, 4 PM CT, $35">Academy · PS101 Visible Feedback (parents) · Sun Jan 10, 4 PM CT · $35</option>
             </select>
           </label>
+          <p class="note" id="see-all" hidden>Booking something else? <a href="#book" id="see-all-btn">See all options</a></p>
           <p class="pkg-note" id="pkg-note" hidden></p>
           <p class="pkg-note" id="lead-note" hidden>On the call we talk through your coaching goals, how many teachers and coaches you have, and your timeline. Afterward you get a written proposal for a coaching partnership or professional development. Schools pay by invoice, and a W-9 is available for your vendor setup.</p>
           <p class="pkg-note" id="acad-note" hidden>Strong Ground Academy is a live group session on Zoom, limited to 20 seats, so the date and time are already set. Register and pay here, and your Zoom link arrives by email. $35 a person for registrations made by December 31, 2026, $50 after that.</p>
@@ -1333,3 +1334,24 @@ Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget()};
 <script>(function(){var g=document.querySelector('.book-grid');if(!g)return;
 document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
 if(h==='#book')g.classList.add('book-only');else if(h==='#contact')g.classList.remove('book-only');},true);})();</script>
+<script>(function(){var sel=document.getElementById('b-type'),sa=document.getElementById('see-all');if(!sel)return;
+function grp(v){if(/^Homework help/.test(v))return'hw';if(/^Teacher Coaching|^Coaching cycle/.test(v))return'teach';if(/^Academy/.test(v))return'acad';if(/^Free discovery/.test(v))return'lead';if(/^Tutoring/.test(v))return'tut';return''}
+var stash=[];
+function all(){stash.forEach(function(o){sel.appendChild(o)});stash=[];
+ var opts=[].slice.call(sel.options),first=opts.filter(function(o){return o.dataset.pkg});
+ /* restore original order: placeholder, pkg, rest as defined */
+ sa.hidden=true}
+function only(){var g=grp(sel.value);if(!g)return;all();
+ [].slice.call(sel.options).forEach(function(o){if(o.value&&grp(o.value)!==g){stash.push(o);o.remove()}});
+ if(sel.options[0]&&!sel.options[0].value&&sel.options.length>1){stash.push(sel.options[0]);sel.options[0].remove()}
+ sa.hidden=false}
+var order=null;
+function keepOrder(){order=[].slice.call(sel.options)}
+function restore(){stash=[];sa.hidden=true;var cur=sel.value;var pk=[].slice.call(sel.options).filter(function(o){return o.dataset.pkg});
+ order.forEach(function(o){sel.appendChild(o)});pk.forEach(function(o){if(order.indexOf(o)<0)sel.insertBefore(o,sel.options[1]||null)});sel.value=cur}
+keepOrder();
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+ if(a.id==='see-all-btn'){e.preventDefault();restore();return}
+ if(h==='#book'&&(a.hasAttribute('data-book')||a.id==='c-book'))setTimeout(function(){restore();only();sel.dispatchEvent(new Event('change'))},20);
+ else if(h==='#book'||h==='#contact')setTimeout(restore,20);});
+})();</script>
