@@ -631,7 +631,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 .opt{font-weight:400;color:var(--muted)}
 .book-grid.book-only{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
 .book-grid.book-only #contact{display:none}
-.ask-first{display:none;margin-top:14px}.paid-panel{margin:0 0 24px;border:2px solid var(--green)}.paid-panel h3{margin-top:0}.book-grid.book-only .ask-first{display:block}
+.ask-first{display:none;margin-top:14px}.paid-panel{margin:0 0 24px;border:2px solid var(--green)}#book.paid-mode .section-head,#book.paid-mode .book-help,#book.paid-mode .book-grid{display:none}.paid-steps{margin:8px 0 16px;padding-left:1.2em}.paid-steps li{margin:4px 0}.paid-panel h3{margin-top:0}.book-grid.book-only .ask-first{display:block}
 </style>
 
 
@@ -1007,8 +1007,10 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
       <div class="panel paid-panel" id="paid-hw" hidden role="status" tabindex="-1">
         <h3>Payment received. Thank you!</h3>
         <p id="paid-lead">A receipt is on its way to your email.</p>
+        <ol class="paid-steps" id="paid-steps" hidden></ol>
         <div id="paid-cal" hidden></div>
-        <p id="paid-fallback">Marquis will email you within 24 hours to set your weekly days and times, with one Zoom link for every session. To speed things up, <a href="#contact" id="paid-msg">tell him which days and times work best</a>.</p>
+        <p id="paid-fallback">Marquis will email you within 24 hours to set your weekly days and times, with one Zoom link for every session.</p>
+        <p class="note">Questions? <a href="#" id="paid-chat">Chat with Marquis</a>.</p>
       </div>
       <div class="book-grid">
         <div class="panel" aria-label="Booking preview">
@@ -1328,15 +1330,22 @@ function upd(){var v=sel.value,sl=slug(v),pkg=/^Homework help · /.test(v)||(!sl
  if(pkg){cb.disabled=false;cb.hidden=true;cb.click()}else{st.hidden=true}}
 cb.addEventListener('click',function(e){var v=sel.value;if(!slug(v)&&/^Homework help session, 3 children/.test(v)){e.stopImmediatePropagation();st.innerHTML='<b>Pay $35 for one shared session for 3 children.</b> <a class="btn btn-primary pay-btn" href="'+HH3[0]+'" target="_blank" rel="noopener">Pay $35 securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay or card. After you pay, Marquis emails you within 24 hours to set your day and time, with your Zoom link.</span>';st.hidden=false;return}var m=v.match(/^Homework help · (\d) days? a week for (\d) weeks? · (\d) child(?:ren)? · (\$[\d,.]+)/);if(!m)return;e.stopImmediatePropagation();
  var q=(+m[1])*(+m[2]),key=(+m[3]>2?'b':'a')+(+m[1]>1?'':'1')+'_'+q,u=PKG[key]?'https://buy.stripe.com/'+PKG[key]:null;if(!u)return;
- st.innerHTML='<b>Your package: '+q+' session'+(q>1?'s':'')+', '+m[4]+' total.</b> The payment page is already set to '+m[4]+'. <a class="btn btn-primary pay-btn" href="'+u+'" rel="noopener">Pay '+m[4]+' securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay, card, or pay over time. After you pay, you come right back here to pick your weekly days and times.</span>';st.hidden=false},true);
+ st.innerHTML='<b>Your package: '+q+' session'+(q>1?'s':'')+', '+m[4]+' total.</b> The payment page is already set to '+m[4]+'. <a class="btn btn-primary pay-btn" data-d="'+m[1]+'" data-w="'+m[2]+'" href="'+u+'" rel="noopener">Pay '+m[4]+' securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay, card, or pay over time. After you pay, you come right back here to pick your weekly days and times.</span>';st.hidden=false},true);
 sel.addEventListener('change',function(){setTimeout(upd,0)});document.addEventListener('click',function(e){if(e.target.closest('[data-book],#c-book'))setTimeout(upd,10)});setTimeout(upd,20);})();
 </script>
-<script>(function(){if(!/[?&]paid=hw\b/.test(location.search))return;var PKGCAL=true; /* true once Cal.com event homework-help-package exists */
-var p=document.getElementById('paid-hw');if(!p)return;p.hidden=false;
-if(PKGCAL&&window.Cal){var c=document.getElementById('paid-cal');c.hidden=false;try{Cal('init','pkg',{origin:'https://cal.com'});Cal.ns.pkg('inline',{elementOrSelector:'#paid-cal',calLink:'stronggroundic/homework-help-package',layout:'month_view'});Cal.ns.pkg('ui',{cssVarsPerTheme:{light:{'cal-brand':'#2E3B32'}}})}catch(e){}
- document.getElementById('paid-lead').textContent='Last step: pick your weekly days and times below. A receipt is on its way to your email.';document.getElementById('paid-fallback').innerHTML='Calendar not loading? <a href="https://cal.com/stronggroundic/homework-help-package" target="_blank" rel="noopener">Open the booking page</a>.'}
-setTimeout(function(){p.scrollIntoView({block:'start'});p.focus({preventScroll:true})},300);
-document.addEventListener('click',function(e){if(!e.target.closest('#paid-msg'))return;var r=document.getElementById('c-role'),m=document.getElementById('c-msg');if(r){r.value='Parent question';r.dispatchEvent(new Event('change'))}if(m&&!m.value)m.value='I just paid for a homework help package. The days and times that work best for us: ';});})();</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('.pay-btn[data-w]');if(!a)return;try{localStorage.setItem('sg-pkg',JSON.stringify({d:+a.dataset.d,w:+a.dataset.w,t:Date.now()}))}catch(x){}});
+(function(){if(!/[?&]paid=hw\b/.test(location.search))return;var PKGCAL=true; /* Cal.com event homework-help-package */
+var p=document.getElementById('paid-hw'),bk=document.getElementById('book');if(!p)return;p.hidden=false;if(bk)bk.classList.add('paid-mode');
+var k=null;try{k=JSON.parse(localStorage.getItem('sg-pkg')||'null');if(k&&Date.now()-k.t>864e5)k=null}catch(x){}
+var ch=document.getElementById('paid-chat');if(ch)ch.addEventListener('click',function(e){e.preventDefault();if(window.sgOpenChat)sgOpenChat()});
+if(PKGCAL&&window.Cal){var c=document.getElementById('paid-cal'),ol=document.getElementById('paid-steps'),wk=k?k.w:0,d=k?k.d:0,W=function(n){return n+' week'+(n>1?'s':'')};
+ document.getElementById('paid-lead').textContent=k?('Your package: '+d+' day'+(d>1?'s':'')+' a week for '+W(wk)+'. A receipt is on its way to your email. Last step: pick your times.'):'A receipt is on its way to your email. Last step: pick your weekly times.';
+ var st=k?['Pick your first day, then a time.','Where it says <b>Every week for … occurrences</b>, change the number to <b>'+wk+'</b> (one for each week).','Confirm.']:['Pick a day and time.','Where it says <b>Every week for … occurrences</b>, enter the number of weeks in your package.','Confirm.'];
+ if(!k||d>1)st.push(k?'Do it again for your other '+(d-1)+' day'+(d>2?'s':'')+' of the week ('+d+' bookings in all).':'Coming more than one day a week? Book once for each day.');
+ ol.innerHTML=st.map(function(x){return'<li>'+x+'</li>'}).join('');ol.hidden=false;c.hidden=false;
+ try{Cal('init','pkg',{origin:'https://cal.com'});Cal.ns.pkg('inline',{elementOrSelector:'#paid-cal',calLink:'stronggroundic/homework-help-package',layout:'month_view',config:k?{recurringEventCount:String(wk)}:{}});Cal.ns.pkg('ui',{cssVarsPerTheme:{light:{'cal-brand':'#2E3B32'}}})}catch(e){}
+ document.getElementById('paid-fallback').innerHTML='Calendar not loading? <a href="https://cal.com/stronggroundic/homework-help-package" target="_blank" rel="noopener">Open the booking page</a>.'}
+setTimeout(function(){p.scrollIntoView({block:'start'});p.focus({preventScroll:true})},300);})();</script>
 <script>
 var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();
 Tawk_API.onLoad=function(){Tawk_API.hideWidget()};
