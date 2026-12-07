@@ -363,7 +363,7 @@ footer a.yt:hover{text-decoration:underline}
 .calc label{position:relative}
 .calc input{position:absolute;opacity:0;width:1px;height:1px}
 .calc label span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;cursor:pointer}
-.calc input:checked+span{background:var(--dark);border-color:var(--dark);color:var(--on-dark)}
+.calc label span{transition:background .15s,border-color .15s}.calc input:not(:checked)+span{background:#fff;color:#1D1F1C;border-color:#C9CEC6}.calc input:checked+span{background:#9E6232;border-color:#7A4A24;color:#fff;font-weight:700;box-shadow:0 0 0 3px rgba(158,98,50,.3)}.calc input:checked+span::before{content:'\2713';margin-right:6px;font-weight:700}
 .calc input:focus-visible+span{outline:3px solid var(--copper);outline-offset:2px}
 .calc-out{margin-top:22px;padding:18px 20px;border-radius:12px;background:var(--green-soft);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 .calc-out b{font-family:var(--f-display);font-size:2.2rem;line-height:1}
