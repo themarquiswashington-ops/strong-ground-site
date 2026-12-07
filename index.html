@@ -631,7 +631,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 .opt{font-weight:400;color:var(--muted)}
 .book-grid.book-only{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
 .book-grid.book-only #contact{display:none}
-.ask-first{display:none;margin-top:14px}.paid-panel{margin:0 0 24px;border:2px solid var(--green)}#book.paid-mode .section-head,#book.paid-mode .book-help,#book.paid-mode .book-grid{display:none}.paid-steps{margin:8px 0 16px;padding-left:1.2em}.paid-steps li{margin:4px 0}.paid-panel h3{margin-top:0}.book-grid.book-only .ask-first{display:block}
+.ask-first{display:none;margin-top:14px}.paid-panel{margin:0 0 24px;border:2px solid var(--green)}@keyframes calcflash{0%{box-shadow:0 0 0 4px #B8753E}100%{box-shadow:0 0 0 0 transparent}}#price-calc.flash{animation:calcflash 1.6s ease-out 1}#book.paid-mode .section-head,#book.paid-mode .book-help,#book.paid-mode .book-grid{display:none}.paid-steps{margin:8px 0 16px;padding-left:1.2em}.paid-steps li{margin:4px 0}.paid-panel h3{margin-top:0}.book-grid.book-only .ask-first{display:block}
 </style>
 
 
@@ -1227,6 +1227,7 @@ var cbk=document.getElementById('c-book');if(cbk)cbk.addEventListener('click',fu
  var svc=v('c-svc')==='tutoring'?'Tutoring':'Homework help',k=+v('c-kids'),d=+v('c-days'),w=+v('c-weeks'),tot=document.getElementById('c-total').dataset.pkg,kids=k+(k>1?' children':' child');
  var label=svc+' · '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+' · '+kids+' · '+tot;
  if(svc==='Tutoring'){var r=document.getElementById('c-role'),ms=document.getElementById('c-msg');if(r){r.value='Parent or family member';r.dispatchEvent(new Event('change'))}if(ms&&!ms.value)ms.value='I would like a free tutoring plan for '+kids+'. I am thinking about '+d+' day'+(d>1?'s':'')+' a week for '+w+' week'+(w>1?'s':'')+' ('+tot+'). Subject and grade: ';return;}
+ if(d===1&&w===1){choose(k>2?'Homework help session, 3 children, $35':'Homework help session, $25 founding rate');note.hidden=true;return;}
  choose(label,label);
  note.hidden=true;});
 })();
@@ -1333,6 +1334,9 @@ cb.addEventListener('click',function(e){var v=sel.value;if(!slug(v)&&/^Homework 
  st.innerHTML='<b>Your package: '+q+' session'+(q>1?'s':'')+', '+m[4]+' total.</b> The payment page is already set to '+m[4]+'. <a class="btn btn-primary pay-btn" data-d="'+m[1]+'" data-w="'+m[2]+'" href="'+u+'" rel="noopener">Pay '+m[4]+' securely &rarr;</a><span class="pay-alt">Apple Pay, Google Pay, Cash App Pay, card, or pay over time. After you pay, you come right back here to pick your weekly days and times.</span>';st.hidden=false},true);
 sel.addEventListener('change',function(){setTimeout(upd,0)});document.addEventListener('click',function(e){if(e.target.closest('[data-book],#c-book'))setTimeout(upd,10)});setTimeout(upd,20);})();
 </script>
+<script>window.addEventListener('click',function(e){var a=e.target.closest('a[data-book^="Homework help session"]');if(!a||a.closest('#book'))return;var c=document.getElementById('price-calc');if(!c)return;
+ e.preventDefault();e.stopImmediatePropagation();var r=c.querySelector('input[name=c-svc][value=homework]');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}
+ var y=c.getBoundingClientRect().top+scrollY-80;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');},true);</script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('.pay-btn[data-w]');if(!a)return;try{localStorage.setItem('sg-pkg',JSON.stringify({d:+a.dataset.d,w:+a.dataset.w,t:Date.now()}))}catch(x){}});
 (function(){if(!/[?&]paid=hw\b/.test(location.search))return;var PKGCAL=true; /* Cal.com event homework-help-package */
 var p=document.getElementById('paid-hw'),bk=document.getElementById('book');if(!p)return;p.hidden=false;if(bk)bk.classList.add('paid-mode');
