@@ -630,12 +630,13 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
 .book-grid.book-only{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
 .book-grid.book-only #contact{display:none}
 .soft-launch{background:#9E6232;color:#fff;font-family:Outfit,system-ui,sans-serif;font-size:.95rem;line-height:1.45;text-align:center;padding:10px 16px}.soft-launch b{font-weight:600}
+.soft-launch{overflow:hidden;white-space:nowrap;text-align:left;padding:10px 0}.soft-launch .tick{display:inline-block;padding-left:100%;animation:sgtick 28s linear infinite}.soft-launch:hover .tick,.soft-launch:focus-within .tick{animation-play-state:paused}@keyframes sgtick{from{transform:translateX(0)}to{transform:translateX(-100%)}}@media (prefers-reduced-motion:reduce){.soft-launch{white-space:normal;text-align:center;padding:10px 16px}.soft-launch .tick{animation:none;padding-left:0}}
 .ask-first{display:none;margin-top:14px}.paid-panel{margin:0 0 24px;border:2px solid var(--green)}@keyframes calcflash{0%{box-shadow:0 0 0 4px #B8753E}100%{box-shadow:0 0 0 0 transparent}}#price-calc.flash{animation:calcflash 1.6s ease-out 1}#book.paid-mode .section-head,#book.paid-mode .book-help,#book.paid-mode .book-grid{display:none}.paid-steps{margin:8px 0 16px;padding-left:1.2em}.paid-steps li{margin:4px 0}.paid-panel h3{margin-top:0}.book-grid.book-only .ask-first{display:block}
 </style>
 
 
 
-<div class="soft-launch" role="region" aria-label="Soft launch note"><b>Welcome to the soft launch of Strong Ground!</b> I'm still making edits and updates, so details and prices may change. If you visited before, please take another look.</div>
+<div class="soft-launch" role="region" aria-label="Soft launch note"><span class="tick"><b>Welcome to the soft launch of Strong Ground!</b> I'm still making edits and updates, so details and prices may change. If you visited before, please take another look.</span></div>
 <header class="site">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Strong Ground Instructional Consulting home"><span class="cairn" aria-hidden="true"><img class="st st1" src="img/b9f64a39e7d5.png" alt=""><img class="st st2" src="img/26c3be8e6b46.png" alt=""><img class="st st3" src="img/b08f1c8b87d2.png" alt=""></span><img class="wm" src="img/9f000a73ca66.png" alt="Strong Ground Instructional Consulting"></a></a>
