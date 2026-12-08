@@ -1138,7 +1138,7 @@ document.querySelectorAll('[data-cards]').forEach(el=>{
     <h3>${s.name}</h3>
     <p class="price">${s.price}</p>
     ${s.modes?`<div class="modes">${s.modes}</div>`:''}
-    ${s.plans?`<table class="plans"><caption>Choose your length · <span style="white-space:nowrap">1 term = 1 month</span></caption>${s.plans.map(p=>`<tr><th scope="row">${p[0]}</th><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('')}</table><p class="plans-note">Virtual prices. Hybrid adds visit costs.</p>`:''}
+    ${s.plans?`<table class="plans"><caption>Choose your length · <span style="white-space:nowrap">1 term = 1 month</span></caption>${s.plans.map(p=>`<tr><th scope="row">${p[0]}</th><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('')}</table><p class="plans-note">These are starting prices (virtual). Hybrid costs more: visit costs are added to each term.</p>`:''}
     ${s.tiers?`<div class="tiers"><b>Choose the audience</b>${s.tiersNote?`<p class="tiers-note">${s.tiersNote}</p>`:''}<ul>${s.tiers.map(t=>`<li><span class="tier-tag">${t[0]}</span><strong>${t[1]}</strong><span>${t[2]}</span></li>`).join('')}</ul></div>`:''}
     ${s.parts?`<div class="parts"><b>Every booking includes 4 parts, all in one price</b><ol>${s.parts.map(p=>`<li><strong>${p[0]}</strong><span>${p[1]}</span></li>`).join('')}</ol></div>`:''}
     <div><b>What you get</b><ul>${s.gets.map(g=>`<li>${g}</li>`).join('')}</ul></div>
