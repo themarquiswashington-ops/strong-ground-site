@@ -499,6 +499,7 @@ main > section[hidden],.sessions-page [data-aud][hidden]{display:none!important}
 .plans th,.plans td{padding:7px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
 .plans th{font-weight:600;padding-right:10px}
 .plans td{color:var(--muted);padding-right:10px}
+.plans-note{font-size:.82rem;color:var(--muted);margin:6px 0 0}
 .plans td:last-child{color:var(--ink);font-weight:600;text-align:right;padding-right:0;white-space:nowrap}
 .tiers-note{margin:6px 0 0;color:var(--muted);font-size:.93rem}
 .tiers ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
@@ -1113,7 +1114,7 @@ const SERVICES = {
     research:KRAFT,cta:"Start a coaching cycle",book:"Coaching cycle, 1 month, $300"},
   partnership:{tier:"A coach for your team",name:"Coaching Partnership",price:"Starting at $4,000 per term<small>For a team of 2 to 6 teachers who all teach the same grade level and subject, like 3rd grade ELA. 1 term = 1 month = 2 full coaching cycles. Choose virtual or hybrid.</small>",
     modes:"<div><b>Virtual</b><span class='m-price'>$4,000 per term</span><p>Every meeting and observation happens by video. No travel costs.</p></div><div><b>Hybrid</b><span class='m-price'>$4,000 per term + visit costs</span><p>Meetings stay online. One classroom observation per cycle is in person (2 visits per term). Each visit adds:</p><ul><li>$300 visit fee ($450 if the drive is more than 1 hour each way)</li><li>Mileage at the IRS rate, round trip from Marquis's home</li><li>One meal at the federal per diem lunch rate</li></ul><p class='m-note'>More than a 2-hour drive away: flights, hotel and per diem at cost.</p></div>",
-    plans:[["1 term · Summer","1 month · 2 cycles","$4,000"],["2 terms · Quarter (about 9 weeks)","2 months · 4 cycles","$8,000"],["3 terms · Trimester (about 12 weeks)","3 months · 6 cycles","$12,000"],["4 terms · Semester (about 18 weeks)","4 months · 8 cycles","$16,000"],["9 terms · Full school year (about 36 weeks)","9 months · 18 cycles","$36,000"]],
+    plans:[["Summer","1 term","$4,000"],["Quarter","2 terms","$8,000"],["Trimester","3 terms","$12,000"],["Semester","4 terms","$16,000"],["Full year","9 terms","$36,000"]],
     gets:["Marquis joins your school as the coach for one grade-level team of 2 to 6 teachers in the same subject, like 3rd grade ELA or 6th grade math","The full two-week cycle: planning meeting, observation with real-time coaching, observation feedback, data meeting and mastery check","Every lesson plan, video and piece of student work reviewed before each meeting","Teachers do the work: they plan, teach, reteach and check, with Marquis guiding each step","Your own leaders and coaches see the cycle run, so they can keep it going"],
     needs:["<b>Required:</b> every teacher on the team teaches the same grade level and subject, and prepares the same lesson for each cycle, even if they teach it on different days","A common meeting time for the team","Pre-work sent 48 hours before each meeting: lesson plans, student work and lesson video","Permission to record lessons, or time for live observation","One point person, usually the principal or an assistant principal, who joins the data meeting"],
     why:"Most schools don't have enough coaches to reach every teacher who needs one. This partnership adds a trained coach to your team without a new hire.",
@@ -1137,7 +1138,7 @@ document.querySelectorAll('[data-cards]').forEach(el=>{
     <h3>${s.name}</h3>
     <p class="price">${s.price}</p>
     ${s.modes?`<div class="modes">${s.modes}</div>`:''}
-    ${s.plans?`<table class="plans"><caption>How many terms? Book by your school calendar (virtual prices; hybrid adds visit costs)</caption>${s.plans.map(p=>`<tr><th scope="row">${p[0]}</th><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('')}</table>`:''}
+    ${s.plans?`<table class="plans"><caption>Choose your length · <span style="white-space:nowrap">1 term = 1 month</span></caption>${s.plans.map(p=>`<tr><th scope="row">${p[0]}</th><td>${p[1]}</td><td>${p[2]}</td></tr>`).join('')}</table><p class="plans-note">Virtual prices. Hybrid adds visit costs.</p>`:''}
     ${s.tiers?`<div class="tiers"><b>Choose the audience</b>${s.tiersNote?`<p class="tiers-note">${s.tiersNote}</p>`:''}<ul>${s.tiers.map(t=>`<li><span class="tier-tag">${t[0]}</span><strong>${t[1]}</strong><span>${t[2]}</span></li>`).join('')}</ul></div>`:''}
     ${s.parts?`<div class="parts"><b>Every booking includes 4 parts, all in one price</b><ol>${s.parts.map(p=>`<li><strong>${p[0]}</strong><span>${p[1]}</span></li>`).join('')}</ol></div>`:''}
     <div><b>What you get</b><ul>${s.gets.map(g=>`<li>${g}</li>`).join('')}</ul></div>
