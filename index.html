@@ -206,6 +206,8 @@ textarea{min-height:110px;resize:vertical}
 .status{font-family:var(--f-label);font-size:.92rem;color:var(--green);font-weight:600}
 
 .chat{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--dark);color:var(--on-dark);border-radius:999px;padding:12px 20px;font-family:var(--f-label);font-weight:600;font-size:.92rem;box-shadow:0 6px 20px rgba(0,0,0,.25);border:1px solid var(--line-dark);cursor:pointer}
+.chat small.chat-hrs{display:block;font-size:.7rem;font-weight:400;opacity:.8;letter-spacing:.02em;margin-top:1px}
+.greet-hrs{font-size:.8rem;color:var(--muted);margin:10px 0 0}
 .chat-pop{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:6;width:min(320px,calc(100vw - 40px));background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 
 .tab-head{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;margin-bottom:28px}
@@ -1001,7 +1003,7 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
             <li><b>Pay</b> by Zelle, Apple Pay, Google Pay, Cash App Pay or card for paid sessions (free calls need no payment).</li>
             <li><b>Join</b> with the Zoom link in your confirmation email.</li>
           </ol>
-          <p class="note">Stuck? Tap <b>Chat with Marquis</b> or send a message, and he'll help you book.</p>
+          <p class="note">Stuck? Tap <b>Chat with Marquis</b> (10 AM to 7 PM Central) or send a message, and he'll help you book.</p>
         </div>
       </div>
       <div class="panel paid-panel" id="paid-hw" hidden role="status" tabindex="-1">
@@ -1074,12 +1076,14 @@ footer a.mail{color:var(--copper-on-dark);text-decoration:none}
     <button type="button" data-go="t-leaders">Support for my school</button>
     <button type="button" data-go="chat">Ask a question</button>
   </div>
+  <p class="greet-hrs">Chat hours: 10 AM to 7 PM Central. After hours, leave a message and I'll reply the next business day.</p>
 </div>
 <button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-<button class="chat" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat-pop">Chat with Marquis</button>
+<button class="chat" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat-pop">Chat with Marquis<small class="chat-hrs">10 AM to 7 PM Central</small></button>
 <div class="chat-pop" id="chat-pop" hidden>
   <b>Hi, I'm Marquis.</b>
   <p class="note">Questions about tutoring, coaching or pricing? Send a message and I'll reply here or by email.</p>
+  <p class="note">Chat hours: 10 AM to 7 PM Central. After hours, leave a message and I'll reply the next business day.</p>
   <p class="note">Chat is loading. If it doesn't open, email <a href="mailto:stronggroundic@gmail.com">stronggroundic@gmail.com</a> or use the message form below.</p>
 </div>
 
