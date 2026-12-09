@@ -1209,7 +1209,7 @@ c.addEventListener('change',upd);upd();})();
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');if(a.dataset.tab){var t=document.getElementById(a.dataset.tab);if(t)t.click();}})});})();
 
-(function(){var g=document.getElementById('greet');if(!g)return;var KEY='sg-greeted';
+(function(){var g=document.getElementById('greet');if(!g||/[?&]paid=/.test(location.search))return;var KEY='sg-greeted';
 function seen(){try{return sessionStorage.getItem(KEY)}catch(e){return null}}
 function mark(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
 function close(){g.hidden=true;mark()}
