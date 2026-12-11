@@ -81,5 +81,6 @@ fetch('https://formspree.io/f/xpprzqjn',{method:'POST',headers:{'Accept':'applic
 .then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false})
 .catch(function(){btn.disabled=false;btn.textContent='Send feedback';var m=document.getElementById('fb-err');if(!m){m=document.createElement('p');m.id='fb-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
 </script>
+<script>if(/(^|\.)stronggroundic\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://stronggroundic.goatcounter.com/count";document.body.appendChild(g);}</script>
 </body>
 </html>
