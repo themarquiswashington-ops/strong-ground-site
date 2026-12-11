@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Permission · Strong Ground</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1D1F1C;--green:#2E3B32;--copper:#B8753E;--copper-d:#9A5F2E;--stone:#F6F7F4;--ink:#1D1F1C;--muted:#555B55;--line:#DADDD6;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif}
+header{background:var(--dark);padding:18px 16px}
+header .in{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#F6F7F4;text-decoration:none}
+.brand{font-family:Gelasio,serif;font-weight:700;font-size:1.25rem}
+.back{font-size:.9rem;color:#E0A774!important}
+main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
+h1{font-family:Gelasio,serif;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .4em}
+.lede{color:var(--muted);margin:0 0 28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:20px}
+label,legend{font-weight:600;font-size:.95rem}
+label{display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--stone);width:100%;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.stars{display:flex;gap:8px;margin-top:8px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--stone);cursor:pointer;font-weight:600}
+.stars input:checked+label{background:var(--green);color:#fff;border-color:var(--green)}
+.stars input:focus-visible+label{outline:3px solid var(--copper);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;max-width:272px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:3px;flex:none}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem}
+button{font:inherit;font-weight:600;background:var(--copper-d);color:#fff;border:0;border-radius:8px;padding:14px 20px;min-height:48px;cursor:pointer}
+button:hover{background:var(--copper)}
+.thanks{background:#E8EEE8;border-radius:12px;padding:20px}
+
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--stone);font-weight:400;cursor:pointer}
+.opt input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:#2E3B32}
+.opt b{display:block;font-weight:600}
+.promise{background:#E8EEE8;border-radius:12px;padding:16px 18px;margin:0}
+.promise ul{margin:6px 0 0;padding-left:20px}
+.small{font-size:.85rem;color:var(--muted)}
+</style></head>
+<body>
+<header><div class="in"><a class="brand" href="./">Strong Ground</a><a class="back" href="./">&larr; Back to the site</a></div></header>
+<main>
+  <span class="eyebrow">Video permission</span>
+  <h1>Can I share clips of your child's sessions?</h1>
+  <p class="lede">I'd love to show other families what tutoring looks like, using short clips (under 60 seconds) from your child's recorded Zoom sessions. It's your choice, and the price is the same either way. Takes about a minute.</p>
+  <form id="cf">
+    <label for="c-name">Your full name<input id="c-name" autocomplete="name" required></label>
+    <label for="c-email">Your email<span class="hint">I'll send you each video before it's posted.</span><input id="c-email" type="email" autocomplete="email" required></label>
+    <label for="c-child">Your child's first name<span class="hint">Kept private. Never shown in a video.</span><input id="c-child" required></label>
+    <fieldset>
+      <legend>How can your child appear?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="show" value="Face shown" required><span><b>Face shown</b>Face and voice, as recorded.</span></label>
+        <label class="opt"><input type="radio" name="show" value="Face blurred"><span><b>Face blurred</b>Voice heard, face blurred.</span></label>
+        <label class="opt"><input type="radio" name="show" value="Voice only"><span><b>Voice only</b>Only the lesson on screen and voices.</span></label>
+        <label class="opt"><input type="radio" name="show" value="Not in public videos"><span><b>No public videos</b>Use the recordings only to plan teaching.</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="where">
+      <legend>Where can clips be shared?</legend>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" value="Facebook and Instagram (including ads)" checked><span>Facebook and Instagram, including ads</span></label>
+        <label class="opt"><input type="checkbox" value="Strong Ground website" checked><span>The Strong Ground website</span></label>
+        <label class="opt"><input type="checkbox" value="Trainings for teachers and school leaders" checked><span>Trainings for teachers and school leaders</span></label>
+      </div>
+    </fieldset>
+    <div class="promise"><b>My promise to you</b>
+      <ul>
+        <li>No names, school, city or state, ever.</li>
+        <li>No labels like "behind" or "struggling."</li>
+        <li>No other family members on screen.</li>
+        <li>You see every video first. Nothing posts without your OK.</li>
+        <li>Change your mind anytime: text or email me and I'll take it down within 7 days.</li>
+      </ul>
+      <p class="small">Permission lasts until December 31, 2029, or until you take it back. No payment is involved. Copies other people already saved can't always be recalled.</p>
+    </div>
+    <label class="check"><input type="checkbox" id="c-agree" required><span>I'm this child's parent or legal guardian. I've talked with my child about it, and I agree.</span></label>
+    <label for="c-sign">Type your full name to sign<input id="c-sign" required autocomplete="off"></label>
+    <button type="submit">Sign and send</button>
+  </form>
+  <div class="thanks" id="thanks" hidden><b>Thank you!</b> Your permission was sent to Marquis. Take a screenshot of this page for your records. I'll email you a copy too.</div>
+</main>
+<script>
+document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();var f=this,btn=f.querySelector('button'),g=function(i){return document.getElementById(i).value.trim()},s=f.querySelector('input[name=show]:checked'),w=[].map.call(document.querySelectorAll('#where input:checked'),function(x){return x.value});
+btn.disabled=true;btn.textContent='Sending...';
+fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'Video permission signed: '+g('c-child')+' ('+(s?s.value:'')+')',form:'Video permission v1',parent_name:g('c-name'),email:g('c-email'),_replyto:g('c-email'),child_first_name:g('c-child'),how_shown:s?s.value:'',where:w.join('; ')||'None',guardian_agrees:'Yes',signature:g('c-sign'),signed_at:new Date().toString(),permission_ends:'2029-12-31 or when withdrawn'})})
+.then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false;window.scrollTo(0,0)})
+.catch(function(){btn.disabled=false;btn.textContent='Sign and send';var m=document.getElementById('cf-err');if(!m){m=document.createElement('p');m.id='cf-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
+</script>
+<script>if(/(^|\.)stronggroundic\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://stronggroundic.goatcounter.com/count";document.body.appendChild(g);}</script>
+</body>
+</html>
