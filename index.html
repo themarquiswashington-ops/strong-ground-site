@@ -1282,7 +1282,7 @@ n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(
 function seen(){try{return sessionStorage.getItem(KEY)}catch(e){return null}}
 function mark(){try{sessionStorage.setItem(KEY,'1')}catch(e){}}
 function close(){g.hidden=true;mark()}
-if(!seen()){setTimeout(function(){if(cp.hidden){g.hidden=false;mark()}},5000)}
+if(!seen()){setTimeout(function(){if(cp.hidden){g.hidden=false;mark()}},30000)}
 g.querySelector('.greet-x').addEventListener('click',close);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)close()});
 g.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){close();var t=b.dataset.go;
