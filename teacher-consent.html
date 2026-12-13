@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coaching Permission · Strong Ground</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--dark:#1D1F1C;--green:#2E3B32;--copper:#B8753E;--copper-d:#9A5F2E;--stone:#F6F7F4;--ink:#1D1F1C;--muted:#555B55;--line:#DADDD6;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif}
+header{background:var(--dark);padding:18px 16px}
+header .in{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#F6F7F4;text-decoration:none}
+.brand{font-family:Gelasio,serif;font-weight:700;font-size:1.25rem}
+.back{font-size:.9rem;color:#E0A774!important}
+main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
+h1{font-family:Gelasio,serif;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .4em}
+.lede{color:var(--muted);margin:0 0 28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:20px}
+label,legend{font-weight:600;font-size:.95rem}
+label{display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--stone);width:100%;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.stars{display:flex;gap:8px;margin-top:8px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--stone);cursor:pointer;font-weight:600}
+.stars input:checked+label{background:var(--green);color:#fff;border-color:var(--green)}
+.stars input:focus-visible+label{outline:3px solid var(--copper);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;max-width:272px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:3px;flex:none}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem}
+button{font:inherit;font-weight:600;background:var(--copper-d);color:#fff;border:0;border-radius:8px;padding:14px 20px;min-height:48px;cursor:pointer}
+button:hover{background:var(--copper)}
+.thanks{background:#E8EEE8;border-radius:12px;padding:20px}
+
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--stone);font-weight:400;cursor:pointer}
+.opt input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:#2E3B32}
+.opt b{display:block;font-weight:600}
+.promise{background:#E8EEE8;border-radius:12px;padding:16px 18px;margin:0}
+.promise ul{margin:6px 0 0;padding-left:20px}
+.small{font-size:.85rem;color:var(--muted)}
+</style>
+<style>
+.cards{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h2{font-family:Gelasio,serif;font-size:1.25rem;margin:.2em 0 .3em}
+.card p{margin:0 0 14px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:8px;padding:12px 18px;min-height:48px;text-decoration:none}
+.btn.solid{background:var(--copper-d);color:#fff}
+.btn.line{background:#fff;color:var(--green);border:1px solid var(--green);cursor:pointer;font:inherit;font-weight:600}
+.who{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
+.note a{color:var(--green)}
+.note{font-size:.85rem;color:var(--muted);margin-top:28px}
+</style></head>
+<body>
+<header><div class="in"><a class="brand" href="./">Strong Ground</a><a class="back" href="./">&larr; Back to the site</a></div></header>
+<main>
+  <span class="eyebrow">Coaching permission · Teachers &amp; staff</span>
+  <h1>Permission to record your lessons for coaching</h1>
+  <p class="lede">Coaching works best when we can both watch the lesson. This form says what I record, who sees it, and when it's deleted. Takes about two minutes.</p>
+  <form id="tf">
+    <label for="t-name">Your full name<input id="t-name" autocomplete="name" required></label>
+    <label for="t-email">Your email<input id="t-email" type="email" autocomplete="email" required></label>
+    <label for="t-school">Your school<span class="hint">Kept private. Never shown publicly.</span><input id="t-school" required></label>
+    <label for="t-role">Grade and subject (or your role)<input id="t-role" placeholder="e.g. 4th grade ELA, or math interventionist" required></label>
+    <div class="promise"><b>How coaching videos work</b>
+      <ul>
+        <li><b>What:</b> lessons you teach during coaching, and our Zoom coaching calls.</li>
+        <li><b>Who sees them:</b> you and me. Anyone else only if you say yes below.</li>
+        <li><b>Why:</b> to help you grow. I don't rate or grade you for anyone.</li>
+        <li><b>Where:</b> a private, password-protected account. Never posted.</li>
+        <li><b>How long:</b> deleted when our coaching ends.</li>
+      </ul>
+    </div>
+    <fieldset>
+      <legend>Your school leader</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="leader" value="Leader may see my videos" required><span><b>Yes</b>My school leader may watch my coaching videos.</span></label>
+        <label class="opt"><input type="radio" name="leader" value="Only me and Marquis"><span><b>No</b>Only you and I see them. I'll share what we're working on only if you ask me to.</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Short training clips (optional)</legend>
+      <span class="hint">A few short clips could help train other teachers. Students are always blurred, and no names or school are ever shown. This also needs your school's written OK.</span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="clips" value="No clips" required><span><b>No clips</b>Use my videos for my coaching only.</span></label>
+        <label class="opt"><input type="radio" name="clips" value="Clips, my face blurred"><span><b>Yes, blur me too</b>Clips are OK with my face blurred.</span></label>
+        <label class="opt"><input type="radio" name="clips" value="Clips, my face shown"><span><b>Yes, show me</b>Clips are OK with my face shown.</span></label>
+      </div>
+    </fieldset>
+    <div class="promise"><b>About your students</b>
+      <p class="small" style="margin:6px 0 0">Your students may appear in the video. Your school decides whether lessons can be recorded, and families who said no to recording must stay off camera. Recording with your own phone or laptop is fine, as long as your school allows it.</p>
+    </div>
+    <label class="check"><input type="checkbox" id="t-school-ok" required><span>My school allows lesson recording for coaching, or I'll get approval before we record.</span></label>
+    <label class="check"><input type="checkbox" id="t-agree" required><span>I agree to have my lessons recorded for coaching as described above. I can change my mind anytime by emailing or texting Marquis.</span></label>
+    <label for="t-sign">Type your full name to sign<input id="t-sign" required autocomplete="off"></label>
+    <button type="submit">Sign and send</button>
+  </form>
+  <div class="thanks" id="thanks" hidden><b>Thank you!</b> Your permission was sent to Marquis. Take a screenshot of this page for your records.</div>
+</main>
+<script>
+document.getElementById('tf').addEventListener('submit',function(e){e.preventDefault();var f=this,btn=f.querySelector('button[type=submit]'),g=function(i){var el=document.getElementById(i);return el?el.value.trim():''},r=function(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''},c=function(id){return [].map.call(document.querySelectorAll('#'+id+' input:checked'),function(x){return x.value}).join('; ')||'None'};
+btn.disabled=true;btn.textContent='Sending...';
+var d={form:'Teacher coaching permission v1',teacher_name:g('t-name'),email:g('t-email'),_replyto:g('t-email'),school:g('t-school'),grade_subject:g('t-role'),leader_access:r('leader'),training_clips:r('clips'),school_allows_recording:'Yes',teacher_agrees:'Yes',signature:g('t-sign'),ends:'When coaching ends, or when withdrawn'};d._subject='Teacher coaching permission signed: '+g('t-name');d.signed_at=new Date().toString();
+fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
+.then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false;window.scrollTo(0,0)})
+.catch(function(){btn.disabled=false;btn.textContent='Sign and send';var m=document.getElementById('cf-err');if(!m){m=document.createElement('p');m.id='cf-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
+</script>
+<script>if(/(^|\.)stronggroundic\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://stronggroundic.goatcounter.com/count";document.body.appendChild(g);}</script>
+</body>
+</html>

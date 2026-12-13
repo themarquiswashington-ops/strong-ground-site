@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Permission · Strong Ground</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--dark:#1D1F1C;--green:#2E3B32;--copper:#B8753E;--copper-d:#9A5F2E;--stone:#F6F7F4;--ink:#1D1F1C;--muted:#555B55;--line:#DADDD6;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif}
+header{background:var(--dark);padding:18px 16px}
+header .in{max-width:680px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:#F6F7F4;text-decoration:none}
+.brand{font-family:Gelasio,serif;font-weight:700;font-size:1.25rem}
+.back{font-size:.9rem;color:#E0A774!important}
+main{max-width:680px;margin:0 auto;padding:40px 16px 64px}
+.eyebrow{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
+h1{font-family:Gelasio,serif;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.15;margin:.3em 0 .4em}
+.lede{color:var(--muted);margin:0 0 28px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:20px}
+label,legend{font-weight:600;font-size:.95rem}
+label{display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--stone);width:100%;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0}
+.stars{display:flex;gap:8px;margin-top:8px}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--stone);cursor:pointer;font-weight:600}
+.stars input:checked+label{background:var(--green);color:#fff;border-color:var(--green)}
+.stars input:focus-visible+label{outline:3px solid var(--copper);outline-offset:2px}
+.scale{display:flex;justify-content:space-between;max-width:272px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:22px;height:22px;min-height:0;margin-top:3px;flex:none}
+.hint{font-weight:400;color:var(--muted);font-size:.85rem}
+button{font:inherit;font-weight:600;background:var(--copper-d);color:#fff;border:0;border-radius:8px;padding:14px 20px;min-height:48px;cursor:pointer}
+button:hover{background:var(--copper)}
+.thanks{background:#E8EEE8;border-radius:12px;padding:20px}
+
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--stone);font-weight:400;cursor:pointer}
+.opt input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:#2E3B32}
+.opt b{display:block;font-weight:600}
+.promise{background:#E8EEE8;border-radius:12px;padding:16px 18px;margin:0}
+.promise ul{margin:6px 0 0;padding-left:20px}
+.small{font-size:.85rem;color:var(--muted)}
+</style>
+<style>
+.cards{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h2{font-family:Gelasio,serif;font-size:1.25rem;margin:.2em 0 .3em}
+.card p{margin:0 0 14px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:8px;padding:12px 18px;min-height:48px;text-decoration:none}
+.btn.solid{background:var(--copper-d);color:#fff}
+.btn.line{background:#fff;color:var(--green);border:1px solid var(--green);cursor:pointer;font:inherit;font-weight:600}
+.who{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
+.note a{color:var(--green)}
+.note{font-size:.85rem;color:var(--muted);margin-top:28px}
+</style></head>
+<body>
+<header><div class="in"><a class="brand" href="./">Strong Ground</a><a class="back" href="./">&larr; Back to the site</a></div></header>
+<main>
+  <span class="eyebrow">School permission · Leaders</span>
+  <h1>School permission for coaching, visits and recording</h1>
+  <p class="lede">For principals, network leaders and anyone who can approve this for their school. It covers classroom visits, lesson recording for coaching, and how I protect student privacy. Your school's own media or recording policy always comes first. Takes about three minutes.</p>
+  <form id="sf">
+    <label for="s-name">Your full name<input id="s-name" autocomplete="name" required></label>
+    <label for="s-title">Your title<input id="s-title" autocomplete="organization-title" placeholder="e.g. Principal, Chief Academic Officer" required></label>
+    <label for="s-org">School or network name<span class="hint">Kept private unless you say yes below.</span><input id="s-org" autocomplete="organization" required></label>
+    <label for="s-email">Your email<input id="s-email" type="email" autocomplete="email" required></label>
+    <fieldset id="s-allow">
+      <legend>What do you approve?</legend>
+      <span class="hint">Check all that apply.</span>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="allow" value="Virtual classroom observations" checked><span><b>Virtual observations</b>I watch lessons live on Zoom or by video.</span></label>
+        <label class="opt"><input type="checkbox" name="allow" value="In-person classroom visits" checked><span><b>In-person visits</b>I visit classrooms on dates we agree on.</span></label>
+        <label class="opt"><input type="checkbox" name="allow" value="Lesson recording for coaching" checked><span><b>Lesson recording</b>Coached teachers record lessons so we can study them together. Students may appear.</span></label>
+      </div>
+    </fieldset>
+    <div class="promise"><b>How I protect students</b>
+      <ul>
+        <li>I treat everything I see as confidential school information and follow FERPA as your contracted partner.</li>
+        <li>Student names, grades and records never leave your school, and I never post them.</li>
+        <li>Videos stay in a private, password-protected account and are shared only with the teacher and leaders you name.</li>
+        <li>Students whose families said no to recording stay off camera. Please tell me who they are, or have teachers seat them out of view.</li>
+        <li>I delete all videos and student work when our partnership ends.</li>
+        <li>I'm insured, and I'll follow your visitor and safety rules on every visit.</li>
+      </ul>
+    </div>
+    <label for="s-leaders">Who else may see coaching videos? (optional)<span class="hint">Names and roles, e.g. "Assistant principal, Jane Doe". Leave blank for only the teacher and you.</span><textarea id="s-leaders"></textarea></label>
+    <fieldset>
+      <legend>Training clips (optional)</legend>
+      <span class="hint">May I keep a few short clips after we finish, to train other educators? Students always blurred, no school name shown, and the teacher must also say yes.</span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="clips" value="No clips" required><span><b>No</b>Delete everything when we finish.</span></label>
+        <label class="opt"><input type="radio" name="clips" value="Clips OK, students blurred"><span><b>Yes</b>A few clips are OK with students blurred and no school name.</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Naming your school (optional)</legend>
+      <span class="hint">May I list your school as a client on my website and in proposals?</span>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="name" value="Do not name the school" required><span><b>No</b>Keep our work private.</span></label>
+        <label class="opt"><input type="radio" name="name" value="May name the school as a client"><span><b>Yes</b>You may name us as a client. Nothing else, like results, without asking first.</span></label>
+      </div>
+    </fieldset>
+    <label class="check"><input type="checkbox" id="s-auth" required><span>I'm allowed to give this permission for my school, and I'll share our own recording or media rules with Marquis if we have them.</span></label>
+    <label class="check"><input type="checkbox" id="s-agree" required><span>I agree to what I checked above. It lasts until our work together ends, and I can change it anytime by email.</span></label>
+    <label for="s-sign">Type your full name to sign<input id="s-sign" required autocomplete="off"></label>
+    <button type="submit">Sign and send</button>
+  </form>
+  <div class="thanks" id="thanks" hidden><b>Thank you!</b> Your permission was sent to Marquis. Take a screenshot of this page for your records.</div>
+</main>
+<script>
+document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();var f=this,btn=f.querySelector('button[type=submit]'),g=function(i){var el=document.getElementById(i);return el?el.value.trim():''},r=function(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''},c=function(id){return [].map.call(document.querySelectorAll('#'+id+' input:checked'),function(x){return x.value}).join('; ')||'None'};
+btn.disabled=true;btn.textContent='Sending...';
+var d={form:'School permission v1',leader_name:g('s-name'),title:g('s-title'),school_or_network:g('s-org'),email:g('s-email'),_replyto:g('s-email'),approves:c('s-allow'),others_may_view:g('s-leaders')||'Teacher and signer only',training_clips:r('clips'),name_as_client:r('name'),authorized:'Yes',agrees:'Yes',signature:g('s-sign'),ends:'When the work ends, or when withdrawn'};d._subject='School permission signed: '+g('s-org');d.signed_at=new Date().toString();
+fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
+.then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false;window.scrollTo(0,0)})
+.catch(function(){btn.disabled=false;btn.textContent='Sign and send';var m=document.getElementById('cf-err');if(!m){m=document.createElement('p');m.id='cf-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
+</script>
+<script>if(/(^|\.)stronggroundic\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://stronggroundic.goatcounter.com/count";document.body.appendChild(g);}</script>
+</body>
+</html>
