@@ -251,6 +251,23 @@ footer a.yt:hover{text-decoration:underline}
 .hw-feature video{width:220px;aspect-ratio:9/16;border-radius:12px;background:var(--dark);display:block}
 .hw-feature b{display:block;font-family:var(--f-display);font-size:1.25rem;margin-bottom:6px}
 @media (max-width:600px){.hw-feature{grid-template-columns:1fr}.hw-feature video{width:100%;max-width:300px}}
+.rs{background:var(--dark2);border-radius:16px;position:relative;overflow:hidden;height:540px;border:1px solid var(--line-dark)}
+.rs::before,.rs::after{content:"";position:absolute;left:0;right:0;height:60px;z-index:2;pointer-events:none}
+.rs::before{top:0;background:linear-gradient(var(--dark2),transparent)}.rs::after{bottom:0;background:linear-gradient(transparent,var(--dark2))}
+.rs-track{animation:rsrise 60s linear infinite;padding:0 24px}.rs-track>div{padding-top:36px}
+.rs:hover .rs-track,.rs:focus-within .rs-track,.rs.paused .rs-track{animation-play-state:paused}
+@keyframes rsrise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.rs-head{font-family:var(--f-display);font-weight:700;font-size:1.5rem;color:var(--on-dark-muted);padding:28px 0 8px;border-bottom:1px solid var(--line-dark)}
+.rs-item{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.rs-big{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,3.4vw,2.6rem);line-height:1;color:var(--copper-on-dark);font-variant-numeric:tabular-nums}
+.rs-big small{font-family:var(--f-label);font-weight:600;font-size:1rem;color:var(--on-dark);margin-left:8px}
+.rs-what{font-weight:600;margin-top:8px;color:var(--on-dark)}.rs-vs{font-size:.95rem;color:var(--on-dark-muted)}.rs-test{font-size:.82rem;color:var(--on-dark-muted);opacity:.85}
+.rs-btn{position:absolute;right:12px;bottom:12px;z-index:3;font-family:var(--f-label);font-weight:600;font-size:.95rem;background:var(--on-dark);color:var(--dark);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.rs-btn:focus-visible{outline:3px solid var(--copper-on-dark);outline-offset:2px}
+.rs-wrap{display:grid;gap:14px;align-content:start}.rs-wrap h3{color:var(--on-dark);margin:0;font-family:var(--f-display);font-size:clamp(1.5rem,2.6vw,2rem)}
+.rs-note{font-size:.85rem;color:var(--on-dark-muted);margin:0}.rs-how{margin:0;color:var(--on-dark)}
+@media (max-width:820px){.rs{height:460px}}
+@media (prefers-reduced-motion:reduce){.rs-track{animation:none}.rs{height:auto;max-height:620px;overflow:auto}.rs-dup,.rs-btn{display:none}}
 .about-head{display:flex;align-items:center;gap:24px}
 .headshot{width:132px;height:132px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--copper-on-dark);box-shadow:0 0 0 6px rgba(201,138,78,.18)}
 @media (max-width:600px){.about-head{gap:16px}.headshot{width:92px;height:92px}}
@@ -914,7 +931,7 @@ var t=q||(now<XMAS_END?"holiday":now<NY_END?"newyear":"");if(t)h.classList.add(t
       <div role="tabpanel" id="p-leaders" aria-labelledby="t-leaders" hidden>
         <div class="svc-banner"><span class="eyebrow">For school, district &amp; network leaders</span><h3>Coaching for your school or team</h3><ul class="facts"><li><small>Cost</small><b>From $1,500</b></li><li><small>Format</small><b>Remote by default, in-person visits available</b></li><li><small>Payment</small><b>By invoice; a 50% deposit holds your dates</b></li></ul></div>
         <ul class="trust" aria-label="Credentials"><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l10 3.6v7.4c0 6.6-4.3 12.2-10 14.8C10.3 26.2 6 20.6 6 14V6.6z"/><path d="M11.5 15.8l3.2 3.2 6-6.2"/></svg><span><b>Fully insured</b> <small>Through Insurance Canopy · $1M / $2M liability</small></span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22"/><path d="M8 26V14l8-6 8 6v12"/><path d="M13.5 26v-6h5v6"/></svg><span><b>11 years in K–12</b> <small>Relay National Principals Academy Fellow · teacher, coach, school &amp; network leader</small></span></li><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h10l5 5v19H9z"/><path d="M19 4v5h5"/><path d="M13 15h7M13 19h7M13 23h4"/></svg><span><b>Vendor ready</b> <small>W-9 · certificate of insurance · invoicing</small></span></li></ul><p class="trust-note">General and professional liability, abuse and molestation, and cyber coverage through Insurance Canopy, underwritten at Lloyd’s, London. Certificate of insurance available on request.</p>
-        <div class="tab-cta"><a class="btn btn-primary" href="#book" data-book="Free discovery call (30 min)">Book a free discovery call &rarr;</a><a class="btn btn-outline" href="#contact" data-resume>Request my leadership résumé</a></div>
+        <div class="tab-cta"><a class="btn btn-primary" href="#book" data-book="Free discovery call (30 min)">Book a free discovery call &rarr;</a><a class="btn btn-outline" href="#contact" data-resume>Request my leadership résumé</a><a class="btn btn-outline" href="#results">See my results &rarr;</a></div>
         <div class="tab-head">
           <figure class="tab-photo"><img loading="lazy" src="img/dc3522806411.jpg" alt="Marquis facilitating regional professional development, leaning in to listen to educators at a table" width="1100" height="733"><figcaption>Facilitating regional professional development with educators.</figcaption></figure>
           <div class="tab-head-copy"><p class="panel-intro">For principals and district and network leaders who want coaching to run the same way every week on every campus. The heart of the work is the two-week coaching cycle, so teachers grow and school leaders are trusted again.</p>
@@ -998,15 +1015,32 @@ var t=q||(now<XMAS_END?"holiday":now<NY_END?"newyear":"");if(t)h.classList.add(t
           <h2><span class="desk">From the desk of founder</span>Marquis L. Washington</h2>
         </div>
         <p class="about-lead">Family comes first for me, and it shapes how I show up for every family, teacher and school I work with.</p>
-        <p>I've spent 11 years in K–12 schools, from the classroom to school and network leadership in Chicago and Cincinnati, always working side by side with students, teachers and leaders.</p>
+        <p>I've spent 11 years in schools, from the classroom to school and network leadership in Chicago and Cincinnati, always working side by side with students, teachers and leaders.</p>
         <p>I started Strong Ground to invest in people so they can grow, succeed and be happy, so kids can learn and thrive, teachers can enjoy teaching again, and school leaders can be trusted again.</p>
           <p><b>Why Strong Ground?</b> Everything strong is built on a foundation: decoding before reading, number sense before math, knowing a lesson before teaching it, and systems before results. The cairn in our logo is that idea. Each stone holds because the one beneath it is solid, and cairns mark the path for whoever comes next.</p>
         <p>Strong Ground's work draws on <i>Get Better Faster</i> and <i>Leverage Leadership</i> by Paul Bambrick-Santoyo and <i>Teach Like a Champion</i> by Doug Lemov.</p>
         <p class="fineprint">Strong Ground is independent and is not affiliated with or endorsed by these authors or their publishers.</p>
       </div>
-      <div>
+      <div class="rs-wrap" id="results">
+        <span class="eyebrow">Results</span>
+        <h3>Results I've been part of</h3>
+        <div class="rs" id="rs" tabindex="0" aria-label="Rising list of state test results. Hover, tap or focus to pause.">
+          <div class="rs-track" id="rs-track"></div>
+          <button class="rs-btn" id="rs-btn" type="button">Pause</button>
+        </div>
+        <p class="rs-how"><b>How:</b> weekly data meetings by standard and question, reteach plans, observation with real-time feedback, and model teaching.</p>
+        <p class="rs-note">Percent of students proficient (met or exceeded standards), whole grade at each school. Source: <a href="https://www.illinoisreportcard.com/School.aspx?source=historicalreports&amp;source2=iarpre2025.details&amp;Schoolid=15016299025252C">Illinois Report Card</a> (IAR and PARCC). Comparisons are to Chicago Public Schools and the State of Illinois.</p>
         <a class="btn btn-resume" href="#contact" data-resume>Request my leadership résumé &rarr;</a>
       </div>
+      <script>
+      {
+      const g=[["Teacher results",[["10% → 47%","+37 pts","5th grade reading, CICS Avalon","Above Chicago (24%) and Illinois (35%)","IAR, Spring 2023"],["14% → 48%","+34 pts","4th grade reading, CICS Washington Park","Illinois rose 13 points","IAR, Spring 2025"],["27% → 46%","+19 pts","4th grade reading, CICS Avalon","Above Illinois (39%)","PARCC, Spring 2018"]]],["Leader results",[["40% → 57%","+17 pts","4th grade reading, CICS Avalon","Chicago rose 4, Illinois rose 5. Finished above the state (56%)","IAR, Spring 2026"],["37% → 51%","+14 pts","4th grade math, CICS Avalon","Chicago 28%, Illinois 42%. Both slipped","IAR, Spring 2026"],["+41 pts","average","3rd grade reading, 3 Chicago campuses","Illinois rose 17 points","IAR, Spring 2025"],["3 of 3","campuses up","4th grade math, 3 Chicago campuses","While Chicago and Illinois dipped","IAR, Spring 2026"],["65%","proficient","3rd grade reading, CICS Avalon","Illinois: 37%","PARCC, Spring 2018"]]]];
+      const h=g.map(x=>'<div class="rs-head">'+x[0]+'</div>'+x[1].map(i=>'<div class="rs-item"><div class="rs-big">'+i[0]+'<small>'+i[1]+'</small></div><div class="rs-what">'+i[2]+'</div><div class="rs-vs">'+i[3]+'</div><div class="rs-test">'+i[4]+'</div></div>').join('')).join('');
+      const tr=document.getElementById('rs-track'),rs=document.getElementById('rs'),b=document.getElementById('rs-btn');
+      tr.innerHTML='<div>'+h+'</div><div class="rs-dup" aria-hidden="true">'+h+'</div>';
+      b.addEventListener('click',()=>{const p=rs.classList.toggle('paused');b.textContent=p?'Play':'Pause'});
+      }
+      </script>
     </div>
   </section>
   <section class="lia" id="in-action" aria-labelledby="lia-title">
