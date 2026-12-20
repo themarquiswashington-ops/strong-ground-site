@@ -265,7 +265,7 @@ footer a.yt:hover{text-decoration:underline}
 .rs-btn{position:absolute;right:12px;bottom:12px;z-index:3;font-family:var(--f-label);font-weight:600;font-size:.95rem;background:var(--on-dark);color:var(--dark);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
 .rs-btn:focus-visible{outline:3px solid var(--copper-on-dark);outline-offset:2px}
 .rs-wrap{display:grid;gap:14px;align-content:start}.rs-wrap h3{color:var(--on-dark);margin:0;font-family:var(--f-display);font-size:clamp(1.5rem,2.6vw,2rem)}
-.rs-note{font-size:.85rem;color:var(--on-dark-muted);margin:0}.rs-how{margin:0;color:var(--on-dark)}
+.rs-how{display:grid;gap:6px}.rs-how p{margin:0}.rs-steps{font-family:var(--f-label);font-weight:600;color:var(--copper-on-dark)}.rs-note{font-size:.85rem;color:var(--on-dark-muted);margin:0}.rs-how{margin:0;color:var(--on-dark)}
 @media (max-width:820px){.rs{height:460px}}
 @media (prefers-reduced-motion:reduce){.rs-track{animation:none}.rs{height:auto;max-height:620px;overflow:auto}.rs-dup,.rs-btn{display:none}}
 .about-head{display:flex;align-items:center;gap:24px}
@@ -1028,7 +1028,7 @@ var t=q||(now<XMAS_END?"holiday":now<NY_END?"newyear":"");if(t)h.classList.add(t
           <div class="rs-track" id="rs-track"></div>
           <button class="rs-btn" id="rs-btn" type="button">Pause</button>
         </div>
-        <p class="rs-how"><b>How:</b> weekly data meetings by standard and question, reteach plans, observation with real-time feedback, and model teaching.</p>
+        <div class="rs-how"><p><b>How: a data-driven instruction cycle, every week.</b></p><p class="rs-steps">Plan &rarr; Assess &rarr; Study student work &rarr; Reteach &rarr; Check</p><p>I built it in my own classroom, then coached teachers on every campus to run it themselves.</p><p><a href="#cycle" data-cycle>See the coaching cycle &rarr;</a></p></div>
         <p class="rs-note">Percent of students proficient (met or exceeded standards), whole grade at each school. Source: <a href="https://www.illinoisreportcard.com/School.aspx?source=historicalreports&amp;source2=iarpre2025.details&amp;Schoolid=15016299025252C">Illinois Report Card</a> (IAR and PARCC). Comparisons are to Chicago Public Schools and the State of Illinois.</p>
         <a class="btn btn-resume" href="#contact" data-resume>Request my leadership résumé &rarr;</a>
       </div>
@@ -1039,6 +1039,7 @@ var t=q||(now<XMAS_END?"holiday":now<NY_END?"newyear":"");if(t)h.classList.add(t
       const tr=document.getElementById('rs-track'),rs=document.getElementById('rs'),b=document.getElementById('rs-btn');
       tr.innerHTML='<div>'+h+'</div><div class="rs-dup" aria-hidden="true">'+h+'</div>';
       b.addEventListener('click',()=>{const p=rs.classList.toggle('paused');b.textContent=p?'Play':'Pause'});
+      document.querySelector('[data-cycle]').addEventListener('click',e=>{const tb=document.getElementById('t-leaders'),c=document.getElementById('cycle');if(!tb||!c)return;e.preventDefault();tb.click();setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),60)});
       }
       </script>
     </div>
