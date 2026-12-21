@@ -387,6 +387,7 @@ footer a.yt:hover{text-decoration:underline}
 .calc label span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;cursor:pointer}
 .calc label span{transition:background .15s,border-color .15s}.calc input:not(:checked)+span{background:#fff;color:#1D1F1C;border-color:#C9CEC6}.calc input:checked+span{background:#9E6232;border-color:#7A4A24;color:#fff;font-weight:700;box-shadow:0 0 0 3px rgba(158,98,50,.3)}.calc input:checked+span::before{content:'\2713';margin-right:6px;font-weight:700}
 .calc input:focus-visible+span{outline:3px solid var(--copper);outline-offset:2px}
+.jj{padding-block:56px;background:#2E3B32;color:#F6F7F4}.jj .eyebrow{color:#E2B48A}.jj h2{color:#fff;margin:8px 0 6px;font-family:var(--f-display)}.jj-lead{margin:0 0 22px;font-weight:600;color:#E2B48A}.jj-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.jj-card{background:#F6F7F4;color:#1D1F1C;border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}.jj-card h3{margin:0;font-family:var(--f-display);font-size:1.4rem;color:#1D1F1C}.jj-what{margin:0;line-height:1.5}.jj-spots{margin:0;font-weight:600;color:#8A5326}.jj-card label{display:grid;gap:4px;font-weight:600;font-size:.95rem}.jj-card input,.jj-card select{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #c9cdc6;border-radius:8px;background:#fff;color:#1D1F1C}.jj-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jj-card .btn{justify-self:start;margin-top:4px}.jj-status{margin:0;font-size:.95rem}.jj-foot{margin:18px 0 0;color:rgba(246,247,244,.85)}@media (max-width:720px){.jj-grid{grid-template-columns:1fr}}
 .winter{margin:0 0 22px;padding:22px 22px 18px;border-radius:14px;background:#2E3B32;color:#F6F7F4}.winter .eyebrow{color:#E2B48A}.winter h3{margin:6px 0 8px;color:#fff}.winter>p{margin:0 0 14px;line-height:1.55;color:rgba(246,247,244,.9)}.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wb-card{background:#F6F7F4;color:#1D1F1C;border-radius:12px;padding:16px 16px 14px}.wb-card h4{margin:0 0 4px;font-family:var(--f-display);font-size:1.25rem}.wb-meta{margin:0 0 8px;color:#5A6058;font-size:.95rem}.wb-times{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px;font-size:.95rem}.wb-times b{display:inline-block;min-width:92px;color:#8A5326}.wb-price{margin:0 0 4px}.wb-price b{font-family:var(--f-display);font-size:1.6rem}.wb-price span{color:#5A6058}.wb-note{margin:0 0 12px;font-size:.92rem;color:#8A5326}.wb-card .btn-ghost{border-color:#1D1F1C;color:#1D1F1C}.wb-btns{display:flex;flex-wrap:wrap;gap:8px}.wb-btns .btn{padding:10px 14px;font-size:.95rem}.wb-foot{margin:14px 0 0;font-size:.9rem;color:rgba(246,247,244,.8)}@media (max-width:640px){.wb-grid{grid-template-columns:1fr}}
 .value-line{padding:12px 16px;border-left:3px solid var(--copper);background:rgba(184,117,62,.07);border-radius:0 10px 10px 0}
 .paylater{display:flex;gap:14px;align-items:flex-start;margin:0 0 20px;padding:16px 18px;border-radius:12px;background:#F7EDE3;border:1px solid rgba(184,117,62,.35)}.paylater svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--copper-ink);stroke-width:1.7;stroke-linecap:round;margin-top:2px}.paylater p{margin:0;line-height:1.5;color:var(--ink)}.paylater b{color:var(--copper-ink)}
@@ -800,6 +801,47 @@ var t=q||(now<XMAS_END?"holiday":now<NY_END?"newyear":"");if(t)h.classList.add(t
 
 
   
+
+<section class="jj" id="january-jumpstart" aria-labelledby="jj-h">
+  <div class="wrap">
+    <span class="eyebrow">January Jumpstart · Jan 4–15</span>
+    <h2 id="jj-h">Start January on strong ground</h2>
+    <p class="jj-lead">Free. No payment info needed. Spots are limited.</p>
+    <div class="jj-grid">
+      <form class="jj-card" data-jj="teacher" novalidate>
+        <h3>For teachers</h3>
+        <p class="jj-what">A free 20-minute <b>January reset</b> planning call. Bring your first unit back from break and leave with a clear plan for week one.</p>
+        <p class="jj-spots">First 5 teachers</p>
+        <label>First name<input name="name" required autocomplete="given-name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Grade and subject you teach<input name="taught" required placeholder="e.g. 4th grade ELA"></label>
+        <label>How did you hear about us?<select name="heard" required><option value="">Choose</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>Friend or family</option><option>Website / Google</option><option>Other</option></select></label>
+        <button class="btn btn-primary" type="submit">Claim my free call &rarr;</button>
+        <p class="jj-status" role="status" hidden></p>
+      </form>
+      <form class="jj-card" data-jj="family" novalidate>
+        <h3>For families</h3>
+        <p class="jj-what">A free 30-minute <b>skill check</b> on Zoom in reading or math, with one clear next step for your child.</p>
+        <p class="jj-spots">First 10 families</p>
+        <label>Your first name<input name="name" required autocomplete="given-name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <div class="jj-row"><label>Child's grade<select name="grade" required><option value="">Choose</option><option>Kindergarten</option><option>1st grade</option><option>2nd grade</option><option>3rd grade</option><option>4th grade</option><option>5th grade</option><option>6th grade</option><option>7th grade</option><option>8th grade</option><option>9th grade</option><option>10th grade</option><option>11th grade</option><option>12th grade</option></select></label>
+        <label>Reading or math<select name="subject" required><option value="">Choose</option><option>Reading</option><option>Math</option></select></label></div>
+        <label>How did you hear about us?<select name="heard" required><option value="">Choose</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>Friend or family</option><option>Website / Google</option><option>Other</option></select></label>
+        <button class="btn btn-primary" type="submit">Claim my free skill check &rarr;</button>
+        <p class="jj-status" role="status" hidden></p>
+      </form>
+    </div>
+    <p class="jj-foot">Sessions run January 4–15 on Zoom. Marquis emails you within 1 business day to pick a time.</p>
+  </div>
+</section>
+<script>
+document.querySelectorAll('form[data-jj]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var st=f.querySelector('.jj-status'),b=f.querySelector('button');
+if(!f.checkValidity()){f.reportValidity();return}
+var t=f.dataset.jj,d={};new FormData(f).forEach(function(v,k){d[k]=v});d._subject='JANUARY JUMPSTART '+t+': '+d.name;d.offer=t==='teacher'?'January reset planning call (20 min)':'Skill check (30 min)';d.role=t==='teacher'?'Teacher':'Parent or family member';
+b.disabled=true;var bt=b.innerHTML;b.textContent='Sending...';
+fetch('https://formspree.io/f/xgayeold',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;st.innerHTML='<b>You\'re in!</b> Marquis will email you within 1 business day to pick a time between January 4 and 15.';st.hidden=false;f.reset()}).catch(function(){st.textContent='Sorry, that didn\'t send. Please email stronggroundic@gmail.com.';st.hidden=false}).finally(function(){b.disabled=false;b.innerHTML=bt})})});
+</script>
 
   <section class="who" id="services">
     <div class="wrap">
