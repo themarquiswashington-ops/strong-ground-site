@@ -54,9 +54,8 @@ fieldset{border:0;padding:0;margin:0}
 button{font:inherit;font-weight:600;background:var(--copper-d);color:#fff;border:0;border-radius:8px;padding:14px 20px;min-height:48px;cursor:pointer}
 button:hover{background:var(--copper)}
 .thanks{background:#E8EEE8;border-radius:12px;padding:20px}
-.board{margin-bottom:40px}
 .rules{margin:0 0 22px;padding-left:20px;color:var(--muted)}
-#board{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:120px}
+.reply{background:var(--stone);border-left:3px solid var(--copper);border-radius:8px;padding:10px 14px;font-size:.93rem}.reply p{margin:2px 0 0}
 .private{margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
 .private summary{cursor:pointer;font-weight:600;color:var(--copper-d);padding:8px 0;min-height:44px}
 .private[open] summary{margin-bottom:20px}
@@ -70,7 +69,7 @@ button:hover{background:var(--copper)}
 .mock .c p{margin:4px 0 0}
 .mock .r{margin:12px 0 0 22px;padding-left:14px;border-left:3px solid var(--copper)}
 .mock .mod{font-size:.72rem;background:var(--green);color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
-.follow{background:#E8EEE8;border-radius:14px;padding:22px 24px;margin:0 0 48px;display:grid;gap:14px;align-items:center}
+.follow{background:#E8EEE8;border-radius:14px;padding:22px 24px;margin:48px 0 0;display:grid;gap:14px;align-items:center}
 @media(min-width:760px){.follow{grid-template-columns:1fr 1fr}}
 .follow h2{font-size:1.35rem;margin:0 0 4px}.follow p{margin:0;color:var(--muted)}
 #ff{display:flex;gap:10px;background:none;border:0;padding:0}
@@ -86,44 +85,25 @@ footer a{color:#E0A774;text-decoration:none}
 <section class="hero"><div class="in">
   <span class="eyebrow">Strong Ground Community</span>
   <h1>Grown together</h1>
-  <p>A place for the people I've worked with: teachers, leaders, colleagues and families. Share a story, a lesson you still use, or just say hello. I read every post and reply right here.</p>
+  <p>A place for the people I've worked with: teachers, leaders, colleagues and families. Share a story, a lesson you still use, or just say hello. I read every one and reply.</p>
 </div></section>
 
 <main>
   <section id="featured-wrap" hidden>
-    <h2>Featured stories</h2>
+    <h2>Stories</h2>
     <div class="grid" id="stories"></div>
   </section>
 
-  <section class="follow" aria-labelledby="follow-h">
-    <div><h2 id="follow-h">Follow the community</h2><p>Get an email when new stories are posted. No spam, and you can stop anytime.</p></div>
-    <form id="ff"><label for="f-email" class="sr">Your email</label><input id="f-email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Follow</button></form>
-    <p id="f-ok" hidden role="status"><b>You're in!</b> I'll email you when new stories go up.</p>
-  </section>
-
-  <section class="board" aria-labelledby="board-h">
-    <h2 id="board-h">Join the conversation</h2>
-    <ul class="rules">
-      <li>Add who I was to you then, right in your name. For example: <i>Karen, my coach</i>.</li>
-      <li>Your post shows up after I read it, usually within a day.</li>
-      <li>No school or student names needed.</li>
-      <li>Be kind. We're all still growing.</li>
-    </ul>
-    <div id="board"><hyvor-talk-comments website-id="16996" page-id="community" colors="light"></hyvor-talk-comments></div>
-  </section>
-
-  <details class="private" id="share-wrap"><summary>Rather share a longer story or endorsement privately first?</summary>
   <section class="share" id="share" aria-labelledby="share-h">
     <div class="intro">
-      <h2 id="share-h">Share your story with me first</h2>
-      <p>Send it to me privately. With your OK, I may feature it at the top of this page. A few sentences is plenty.</p>
+      <h2 id="share-h">Share your story</h2>
+      <p>Worked with me? Tell me what it was like. A few sentences is plenty.</p>
       <div class="promise">
-        <b>My promise to you</b>
         <ul>
-          <li>Nothing is posted until I read it.</li>
-          <li>If I trim it for length, I'll send you the final version first.</li>
+          <li>I read every story and post the ones I share here with my reply.</li>
+          <li>If I trim it, I'll send you the final version first.</li>
           <li>Your email stays private.</li>
-          <li>Want it taken down later? Just email me.</li>
+          <li>No school or student names needed.</li>
         </ul>
       </div>
     </div>
@@ -131,32 +111,27 @@ footer a{color:#E0A774;text-decoration:none}
     <form id="sf">
       <label for="s-name">Your name<input id="s-name" autocomplete="name" required></label>
       <label for="s-email">Your email<span class="hint">Private. Only used to check the final version with you.</span><input id="s-email" type="email" autocomplete="email" required></label>
-      <label for="s-role">How did we work together?
-        <select id="s-role" required>
-          <option value="">Choose one</option>
-          <option>You coached me as a teacher</option>
-          <option>I'm a school or network leader you worked with</option>
-          <option>We were colleagues</option>
-          <option>You tutored or helped my child</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label for="s-title">Your role and where, as you'd like it shown<span class="hint">For example: 4th grade teacher, Chicago. Add a school name only if you're comfortable with it.</span><input id="s-title" placeholder="Your role, city"></label>
-      <label for="s-story">Your story<span class="hint">What was it like? What changed for you, your students or your child? Please leave out student names and any school data that isn't public.</span><textarea id="s-story" required></textarea></label>
+      <label for="s-title">Who was I to you then?<input id="s-title" placeholder="For example: my coach, my principal, my child's tutor" required></label>
+      <label for="s-story">Your story<textarea id="s-story" required></textarea></label>
       <fieldset>
         <legend>How should your name appear?</legend>
         <div class="opts">
-          <label class="opt"><input type="radio" name="show" value="Full name and role" checked><span><b>Full name and role</b></span></label>
-          <label class="opt"><input type="radio" name="show" value="First name and role"><span><b>First name and role</b></span></label>
-          <label class="opt"><input type="radio" name="show" value="Role only"><span><b>Role only</b> (no name)</span></label>
+          <label class="opt"><input type="radio" name="show" value="Full name" checked><span><b>Full name</b></span></label>
+          <label class="opt"><input type="radio" name="show" value="First name only"><span><b>First name only</b></span></label>
+          <label class="opt"><input type="radio" name="show" value="No name"><span><b>No name</b></span></label>
         </div>
       </fieldset>
-      <label class="check"><input type="checkbox" id="s-ok" required><span>I give Strong Ground permission to share my story on stronggroundic.com and its social media pages. I can ask to have it removed at any time.</span></label>
+      <label class="check"><input type="checkbox" id="s-ok" required><span>Strong Ground may share my story on stronggroundic.com and its social media pages. I can ask to have it removed at any time.</span></label>
       <button type="submit">Send my story</button>
     </form>
     <div class="thanks" id="thanks" hidden role="status"><b>Thank you!</b> Your story is on its way to me. I read every one, and I'll email you before anything is posted. &mdash; Marquis</div>
   </section>
-  </details>
+
+  <section class="follow" aria-labelledby="follow-h">
+    <div><h2 id="follow-h">Follow the community</h2><p>Get an email when new stories are posted. No spam, and you can stop anytime.</p></div>
+    <form id="ff"><label for="f-email" class="sr">Your email</label><input id="f-email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Follow</button></form>
+    <p id="f-ok" hidden role="status"><b>You're in!</b> I'll email you when new stories go up.</p>
+  </section>
 </main>
 
 <footer><div class="in"><span>© 2026 Strong Ground Instructional Consulting, LLC</span><span><a href="./">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span></div></footer>
@@ -169,12 +144,12 @@ var STORIES = [
   var list=STORIES;
   if(/[?&]sample=1/.test(location.search)) list=[
     {photo:"icon-192.png",hl:"Sample highlight line goes here.",text:"This is a sample card so you can see the layout. Real stories replace it after you approve them.",name:"Sample Name",role:"I coached her as a new teacher",sample:1},
-    {hl:"A second sample, from a leader.",text:"Shorter stories look good too. One to three sentences is the sweet spot for busy readers.",name:"Sample Leader",role:"We led a school together",sample:1},
+    {hl:"A second sample, from a leader.",text:"Shorter stories look good too. One to three sentences is the sweet spot for busy readers.",name:"Sample Leader",role:"We led a school together",reply:"Sample reply from you. Thank you for trusting me with your team!",sample:1},
     {text:"A story without a highlight line looks like this. Families can be shown by role only if they prefer.",name:"",role:"Tutored my daughter",sample:1}
   ];
   var g=document.getElementById('stories'),esc=function(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML};
   if(!list.length)return;document.getElementById('featured-wrap').hidden=false;
-  g.innerHTML=list.map(function(s){return '<figure class="story">'+(s.sample?'<span class="tag">Sample</span>':'')+(s.photo?'<img class="ph" src="'+esc(s.photo)+'" alt="">':'')+(s.hl?'<p class="hl">'+esc(s.hl)+'</p>':'')+'<blockquote>'+esc(s.text)+'</blockquote><figcaption>'+(s.name?'<b>'+esc(s.name)+'</b>':'')+'<span>'+esc(s.role)+'</span></figcaption></figure>'}).join('');
+  g.innerHTML=list.map(function(s){return '<figure class="story">'+(s.sample?'<span class="tag">Sample</span>':'')+(s.photo?'<img class="ph" src="'+esc(s.photo)+'" alt="">':'')+(s.hl?'<p class="hl">'+esc(s.hl)+'</p>':'')+'<blockquote>'+esc(s.text)+'</blockquote><figcaption>'+(s.name?'<b>'+esc(s.name)+'</b>':'')+'<span>'+esc(s.role)+'</span></figcaption>'+(s.reply?'<div class="reply"><b>Marquis</b><p>'+esc(s.reply)+'</p></div>':'')+'</figure>'}).join('');
 })();
 document.getElementById('ff').addEventListener('submit',function(e){e.preventDefault();var f=this,b=f.querySelector('button'),em=document.getElementById('f-email').value.trim();b.disabled=true;b.textContent='...';
 fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New Community follower',form:'Community follow v1',email:em,_replyto:em,sent_at:new Date().toString()})})
@@ -183,11 +158,10 @@ fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'applic
 function alert0(){var p=document.getElementById('f-ok');p.hidden=false;p.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'}
 document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();var f=this,btn=f.querySelector('button'),v=function(i){return document.getElementById(i).value.trim()},s=f.querySelector('input[name=show]:checked');
 btn.disabled=true;btn.textContent='Sending...';
-fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New private story (Community page): '+v('s-name'),form:'Community story v1',name:v('s-name'),email:v('s-email'),_replyto:v('s-email'),worked_together:v('s-role'),shown_as:v('s-title'),story:v('s-story'),name_display:s?s.value:'',permission:'Yes, may share on site and social; can ask removal anytime',sent_at:new Date().toString()})})
+fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New Community story: '+v('s-name'),form:'Community story v1',name:v('s-name'),email:v('s-email'),_replyto:v('s-email'),shown_as:v('s-title'),story:v('s-story'),name_display:s?s.value:'',permission:'Yes, may share on site and social; can ask removal anytime',sent_at:new Date().toString()})})
 .then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false;document.getElementById('thanks').scrollIntoView({behavior:'smooth',block:'center'})})
 .catch(function(){btn.disabled=false;btn.textContent='Send my story';var m=document.getElementById('sf-err');if(!m){m=document.createElement('p');m.id='sf-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
 </script>
-<script async src="https://talk.hyvor.com/embed/embed.js" type="module"></script>
 <script>if(/(^|\.)stronggroundic\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://stronggroundic.goatcounter.com/count";document.body.appendChild(g);}</script>
 </body>
 </html>
