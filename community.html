@@ -121,6 +121,7 @@ footer a{color:#E0A774;text-decoration:none}
           <label class="opt"><input type="radio" name="show" value="No name"><span><b>No name</b></span></label>
         </div>
       </fieldset>
+      <label class="check"><input type="checkbox" id="s-follow"><span>Email me when new stories go up.</span></label>
       <label class="check"><input type="checkbox" id="s-ok" required><span>Strong Ground may share my story on stronggroundic.com and its social media pages. I can ask to have it removed at any time.</span></label>
       <button type="submit">Send my story</button>
     </form>
@@ -158,7 +159,7 @@ fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'applic
 function alert0(){var p=document.getElementById('f-ok');p.hidden=false;p.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'}
 document.getElementById('sf').addEventListener('submit',function(e){e.preventDefault();var f=this,btn=f.querySelector('button'),v=function(i){return document.getElementById(i).value.trim()},s=f.querySelector('input[name=show]:checked');
 btn.disabled=true;btn.textContent='Sending...';
-fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New Community story: '+v('s-name'),form:'Community story v1',name:v('s-name'),email:v('s-email'),_replyto:v('s-email'),shown_as:v('s-title'),story:v('s-story'),name_display:s?s.value:'',permission:'Yes, may share on site and social; can ask removal anytime',sent_at:new Date().toString()})})
+fetch('https://formspree.io/f/xyejykdd',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({_subject:'New Community story: '+v('s-name')+(document.getElementById('s-follow').checked?' (+ follow)':''),form:'Community story v1',name:v('s-name'),email:v('s-email'),_replyto:v('s-email'),shown_as:v('s-title'),story:v('s-story'),name_display:s?s.value:'',follow_community:document.getElementById('s-follow').checked?'Yes':'No',permission:'Yes, may share on site and social; can ask removal anytime',sent_at:new Date().toString()})})
 .then(function(x){if(!x.ok)throw 0;f.hidden=true;document.getElementById('thanks').hidden=false;document.getElementById('thanks').scrollIntoView({behavior:'smooth',block:'center'})})
 .catch(function(){btn.disabled=false;btn.textContent='Send my story';var m=document.getElementById('sf-err');if(!m){m=document.createElement('p');m.id='sf-err';m.setAttribute('role','alert');f.appendChild(m)}m.textContent='Sorry, that did not send. Please email stronggroundic@gmail.com.'});});
 </script>
