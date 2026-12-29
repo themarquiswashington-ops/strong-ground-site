@@ -40,13 +40,13 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141815; --surface:#1B201C; --ink:#ECEFEA; --muted:#A3ADA2; --line:#2E352E;
-  --green:#8FB39A; --green-soft:#1F2A22; --copper:#D69A63; --copper-ink:#E2AE7C; --on-green:#10140F;
-  --stone1:#ECEFEA; --stone2:#8FB39A; --stone3:#D69A63; --dark:#101612; --dark2:#1F2B23;
+  --green:#6E967A; --green-soft:#1F2A22; --copper:#D69A63; --copper-ink:#E2AE7C; --on-green:#10140F;
+  --stone1:#ECEFEA; --stone2:#6E967A; --stone3:#D69A63; --dark:#101612; --dark2:#1F2B23;
   --warn-bg:#2E2418; --warn-ink:#E7C29A; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141815; --surface:#1B201C; --ink:#ECEFEA; --muted:#A3ADA2; --line:#2E352E;
-  --green:#8FB39A; --green-soft:#1F2A22; --copper:#D69A63; --copper-ink:#E2AE7C; --on-green:#10140F;
-  --stone1:#ECEFEA; --stone2:#8FB39A; --stone3:#D69A63; --dark:#101612; --dark2:#1F2B23;
+  --green:#6E967A; --green-soft:#1F2A22; --copper:#D69A63; --copper-ink:#E2AE7C; --on-green:#10140F;
+  --stone1:#ECEFEA; --stone2:#6E967A; --stone3:#D69A63; --dark:#101612; --dark2:#1F2B23;
   --warn-bg:#2E2418; --warn-ink:#E7C29A; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -573,10 +573,10 @@ main > section[hidden],.sessions-page [data-aud][hidden]{display:none!important}
 .sessions-page .soon li{padding:14px 16px}
 /* logo: stones stack on load; tap the logo to replay with sound */
 .brand{--lh:50px;display:flex;align-items:flex-start;line-height:0}
-.brand .cairn{position:relative;flex:none;height:var(--lh);aspect-ratio:90/77}
+.brand .cairn{position:relative;flex:none;height:var(--lh);aspect-ratio:177/154}
 .brand .st{position:absolute;left:0;width:100%;height:auto;max-width:none}
-.brand .st1{top:66.23%}.brand .st2{top:31.17%}.brand .st3{top:0}
-.brand img.wm{height:var(--lh);width:auto;max-width:none}
+.brand .st1{top:66.49%}.brand .st2{top:31.02%}.brand .st3{top:0.00%}
+.brand img.wm{height:calc(var(--lh)*112/154);width:auto;max-width:none;margin:calc(var(--lh)*24/154) 0 0 calc(var(--lh)*49/154)}
 .cairn.play .st1{animation:sg-boom .55s cubic-bezier(.5,0,.75,0) both, sg-squash .25s ease-out .4s}
 .cairn.play .st2{animation:sg-stack-l .75s cubic-bezier(.3,0,.6,1) 1.05s both}
 .cairn.play .st3{animation:sg-stack-r .75s cubic-bezier(.3,0,.6,1) 2.1s both}
@@ -685,7 +685,7 @@ html.holiday .xlights{display:block;position:absolute;left:0;right:0;bottom:-1px
 .ny-only{display:none}html.newyear .ny-only{display:inline}.ny-only .po{display:none}html.prices-open .ny-only .po{display:inline}
 html.newyear .snow{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 html.newyear .snow span{border-radius:1px;width:5px!important;height:9px!important;opacity:.9;animation-name:sgconfetti}
-html.newyear .snow span:nth-child(4n){background:#D69A63}html.newyear .snow span:nth-child(4n+1){background:#f2c14e}html.newyear .snow span:nth-child(4n+2){background:#8FB39A}html.newyear .snow span:nth-child(4n+3){background:#fff}
+html.newyear .snow span:nth-child(4n){background:#D69A63}html.newyear .snow span:nth-child(4n+1){background:#f2c14e}html.newyear .snow span:nth-child(4n+2){background:#6E967A}html.newyear .snow span:nth-child(4n+3){background:#fff}
 @keyframes sgconfetti{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(40px,110vh,0) rotate(720deg)}}
 html.newyear .soft-launch{position:relative}
 html.newyear .xlights{display:block;position:absolute;left:0;right:0;bottom:-1px;height:12px;pointer-events:none;z-index:2}
@@ -743,7 +743,7 @@ function tick(){var left=T-Date.now();
  var s=Math.floor(left/1000);set('d',Math.floor(s/86400));set('h',pad(Math.floor(s%86400/3600)));set('m',pad(Math.floor(s%3600/60)));set('s',pad(s%60));return true}
 function confetti(){if(rm)return;var c=document.createElement('canvas');c.id='sg-confetti';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
  var x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2);function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
- var cols=['#D69A63','#f2c14e','#8FB39A','#ffffff','#9E6232','#f6d77a'],P=[],N=W<600?90:160,t0=performance.now(),DUR=6500;
+ var cols=['#D69A63','#f2c14e','#6E967A','#ffffff','#9E6232','#f6d77a'],P=[],N=W<600?90:160,t0=performance.now(),DUR=6500;
  for(var i=0;i<N;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.6,w:5+Math.random()*5,h:8+Math.random()*6,vy:1.6+Math.random()*2.2,vx:(Math.random()-.5)*1.2,r:Math.random()*6.28,vr:(Math.random()-.5)*.25,sw:Math.random()*6.28,c:cols[i%cols.length]});
  (function f(now){var e=now-t0,a=e>DUR-1200?Math.max(0,(DUR-e)/1200):1;x.clearRect(0,0,W,H);x.globalAlpha=a;
   for(var i=0;i<P.length;i++){var p=P[i];p.sw+=.05;p.x+=p.vx+Math.sin(p.sw)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*.7))+1);x.restore()}
@@ -754,7 +754,7 @@ if(!seen||q)setTimeout(function(){fired=true;confetti()},900);else fired=true;
 })();</script>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Strong Ground Instructional Consulting home"><span class="cairn" aria-hidden="true"><i class="snowcap"></i><img class="st st1" src="img/b9f64a39e7d5.png" alt=""><img class="st st2" src="img/26c3be8e6b46.png" alt=""><img class="st st3" src="img/b08f1c8b87d2.png" alt=""></span><img class="wm" src="img/9f000a73ca66.png" alt="Strong Ground Instructional Consulting"></a></a>
+    <a class="brand" href="#top" aria-label="Strong Ground Instructional Consulting home"><span class="cairn" aria-hidden="true"><i class="snowcap"></i><img class="st st1" src="img/3d69c31e0858.svg" alt=""><img class="st st2" src="img/b250c1576d83.svg" alt=""><img class="st st3" src="img/89399af426f0.svg" alt=""></span><img class="wm" src="img/bc65c48bac25.svg" alt="Strong Ground Instructional Consulting"></a></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
     <nav class="main" id="main-nav" aria-label="Main">
       <a href="#about">About</a>
