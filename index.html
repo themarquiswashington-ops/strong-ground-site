@@ -1097,7 +1097,17 @@ fetch('https://formspree.io/f/xgayeold',{method:'POST',headers:{'Accept':'applic
       </div>
     </div>
   </section>
-  <section class="results-band dark" id="results-sec" aria-label="Results">
+  <style>
+.results-band{position:relative;overflow:hidden;isolation:isolate}
+.results-band>.wrap{position:relative;z-index:2}
+.rs-photos{position:absolute;inset:0;z-index:0;display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr}
+.rs-photos img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.1) contrast(1.05) brightness(1.15);opacity:.78}
+.rs-photos img:nth-child(1){grid-row:1/span 2}
+.rs-photos::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,59,50,.86) 0%,rgba(46,59,50,.60) 42%,rgba(46,59,50,.25) 100%),linear-gradient(180deg,rgba(46,59,50,.25),rgba(46,59,50,0) 35%,rgba(46,59,50,.3))}
+@media (max-width:760px){.rs-photos{grid-template-columns:1fr 1fr}.rs-photos img:nth-child(1){grid-row:auto}.rs-photos::after{background:rgba(31,43,35,.86)}}
+</style>
+<section class="results-band dark" id="results-sec" aria-label="Results">
+    <div class="rs-photos" aria-hidden="true"><img src="img/578d697427ec.jpg" alt="" style="object-position:55% 50%" loading="lazy"><img src="img/66cc33aff567.jpg" alt="" style="object-position:28% 50%" loading="lazy"><img src="img/efb78e90c156.jpg" alt="" style="object-position:0% 50%" loading="lazy"><img src="img/61b8f1c0fd06.jpg" alt="" style="object-position:40% 40%" loading="lazy"><img src="img/8f43c3405df5.jpg" alt="" style="object-position:50% 30%" loading="lazy"></div>
     <div class="wrap">
       <div class="rs-wrap" id="results">
         <span class="eyebrow">Results</span>
@@ -1122,7 +1132,7 @@ fetch('https://formspree.io/f/xgayeold',{method:'POST',headers:{'Accept':'applic
       </script>
     </div>
   </section>
-  <section class="lia" id="in-action" aria-labelledby="lia-title">
+  <section class="lia" id="in-action" aria-labelledby="lia-title" hidden>
     <div class="wrap">
       <div class="lia-head reveal">
         <span class="eyebrow">In the classroom</span>
@@ -1611,7 +1621,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
 <script>document.addEventListener('click',function(e){var b=e.target.closest('.pc-btn');if(!b)return;var k=b.dataset.pc,open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.pc-btn').forEach(function(x){x.setAttribute('aria-expanded','false')});document.querySelectorAll('.pc-detail').forEach(function(d){d.hidden=true});if(open){b.setAttribute('aria-expanded','true');var d=document.getElementById('pc-'+k);d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'nearest'})}});</script>
 <script>(function(){
 var main=document.getElementById('top'),me=document.getElementById('monthly-email'),back=document.getElementById('sg-back');
-var PAGES={about:['mission','about','results-sec','in-action'],services:['services'],book:['book']};
+var PAGES={about:['mission','about','results-sec'],services:['services'],book:['book']};
 function tops(){var a=[].slice.call(main.children).filter(function(x){return x.tagName==='SECTION'});if(me)a.push(me);return a}
 function topOf(el){while(el&&el.parentElement!==main&&el!==me)el=el.parentElement;return el}
 function pageOf(sec){for(var k in PAGES)if(PAGES[k].indexOf(sec.id)>=0)return k;return 'home'}
