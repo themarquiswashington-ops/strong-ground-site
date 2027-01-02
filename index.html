@@ -768,12 +768,12 @@ if(!seen||q)setTimeout(function(){fired=true;confetti()},900);else fired=true;
     <a class="brand" href="#top" aria-label="Strong Ground Instructional Consulting home"><span class="cairn" aria-hidden="true"><i class="snowcap"></i><img class="st st1" src="img/6ce04ff97f3a.svg" alt=""><img class="st st2" src="img/b250c1576d83.svg" alt=""><img class="st st3" src="img/89399af426f0.svg" alt=""></span><img class="wm" src="img/2c78f9720ee6.svg" alt="Strong Ground Instructional Consulting"></a></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
     <nav class="main" id="main-nav" aria-label="Main">
-      <a href="#about">About</a>
+      <a href="#top" class="nav-home">Home</a><a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#svc-families">Resources</a>
+      <a href="#" class="nav-soon" aria-disabled="true" title="Free resources are coming soon" onclick="return false">Resources <small>Soon</small></a>
       <a href="community.html">Community</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-primary" href="#book">Book</a>
+      <a href="#get-in-touch">Contact</a>
+      
     </nav>
   </div>
 </header>
@@ -825,20 +825,20 @@ if(!seen||q)setTimeout(function(){fired=true;confetti()},900);else fired=true;
 
   <section class="paths" aria-label="Who Strong Ground serves">
     <div class="wrap">
-      <a class="path-card" href="#svc-families">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 L24 9 L44 18 L24 27 Z"/><path d="M12 22 V32 C12 35 18 38 24 38 C30 38 36 35 36 32 V22"/><path d="M40 20 V33"/><path d="M38.5 33 h3 v4 h-3 z"/></svg>
-        <span class="rule" aria-hidden="true"></span>
-        <span><b>For parents</b><span class="offers"><span><strong>Tutoring</strong> to build a strong academic foundation</span><span><strong>Homework help</strong> to take the stress out of homework time</span><span><strong>Free tips and resources</strong> to make helping at home less frustrating</span></span><span class="go">See parent services &rarr;</span></span>
-      </a>
       <a class="path-card" href="#svc-teachers">
         <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="15" r="4.5"/><circle cx="24" cy="12" r="5"/><circle cx="35" cy="15" r="4.5"/><path d="M5 31 C5 25 9 22 13 22 C15 22 17 23 18 24"/><path d="M43 31 C43 25 39 22 35 22 C33 22 31 23 30 24"/><path d="M14 36 C14 27 19 23 24 23 C29 23 34 27 34 36 Z"/></svg>
         <span class="rule" aria-hidden="true"></span>
         <span><b>For teachers &amp; staff</b><span class="offers"><span><strong>Booking for yourself</strong>, paid by you, for your own growth</span><span><strong>Weekly coaching &amp; 1:1 support</strong> with content, planning and classroom management</span><span><strong>Planning, feedback and data meetings</strong>, once or twice a week</span></span><span class="go">Coaching for myself &rarr;</span></span>
       </a>
-      <a class="path-card" href="#svc-schools">
+      <a class="path-card pc-core" href="#svc-schools">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 V12"/><path d="M24 4 h7 v4 h-7"/><path d="M14 20 L24 12 L34 20"/><path d="M6 20 H42 V43 H6 Z"/><circle cx="24" cy="24" r="2.5"/><path d="M20 43 V35 H28 V43"/><path d="M10 26 h5 v4 h-5 z M33 26 h5 v4 h-5 z M10 34 h5 v4 h-5 z M33 34 h5 v4 h-5 z"/></svg>
         <span class="rule" aria-hidden="true"></span>
         <span><b>For school leaders</b><span class="offers"><span><strong>Coaching partnership</strong>: a coach for your grade-level team</span><span><strong>Pick one part or the full cycle</strong>, priced by term</span></span><span class="go">Coaching for my staff &rarr;</span></span>
+      </a>
+      <a class="path-card" href="#svc-families">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18 L24 9 L44 18 L24 27 Z"/><path d="M12 22 V32 C12 35 18 38 24 38 C30 38 36 35 36 32 V22"/><path d="M40 20 V33"/><path d="M38.5 33 h3 v4 h-3 z"/></svg>
+        <span class="rule" aria-hidden="true"></span>
+        <span><b>For parents</b><span class="offers"><span><strong>Tutoring</strong> to build a strong academic foundation</span><span><strong>Homework help</strong> to take the stress out of homework time</span><span><strong>Free tips and resources</strong> to make helping at home less frustrating</span></span><span class="go">See parent services &rarr;</span></span>
       </a>
     </div>
   </section>
@@ -1180,7 +1180,55 @@ fetch('https://formspree.io/f/xgayeold',{method:'POST',headers:{'Accept':'applic
 .sgx a.x-lead b{color:#fff;font-family:Gelasio;font-size:16px;margin-right:4px}
 .sgx a.x-lead span{color:#B8753E;font-weight:700;white-space:nowrap}
 .sgx a.x-lead:hover{background:rgba(184,117,62,.2)}
-.x-terms b .wk{font:500 13px Outfit;color:#5C625C}.x-paid{font:500 12.5px Outfit;color:#5C625C;margin:-6px 0 14px;text-align:center}.x-terms.t2{grid-template-columns:1fr 1fr}.x-pk2.x-solo{grid-template-columns:1fr;max-width:none}.x-solo .x-terms.t2{max-width:480px;margin-left:auto;margin-right:auto}.x-mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 26px}.x-mini>div{background:#fff;border:1px solid rgba(184,117,62,.35);border-radius:10px;padding:18px 18px 16px;box-shadow:0 2px 10px rgba(29,31,28,.05)}.x-mini h4{font:700 18px Gelasio;color:#1D1F1C;margin:0 0 6px;padding-top:10px;border-top:3px solid #B8753E;display:inline-block}.x-mini p{font:400 14.5px/1.55 Outfit;color:#3d423d;margin:0}@media(max-width:640px){.x-mini{grid-template-columns:1fr}}.x-solo .x-mini{grid-template-columns:repeat(4,1fr)}@media(max-width:1000px){.x-solo .x-mini{grid-template-columns:1fr 1fr}}@media(max-width:640px){.x-solo .x-mini{grid-template-columns:1fr}}.x-solo .x-btn.c{max-width:480px;margin-left:auto;margin-right:auto;display:block}.x-solo>.x-card>.x-line,.x-solo>.x-card>h3,.x-solo>.x-card>p{text-align:center}</style><section class="sgx" id="services" aria-label="Services"><img class="x-bgimg big" src="img/f1e503b2d927.jpg" alt="Marquis Washington coaching a room of teachers" style="object-position:62% 30%" loading="lazy"><div class="x-wrap">
+.x-terms b .wk{font:500 13px Outfit;color:#5C625C}.x-paid{font:500 12.5px Outfit;color:#5C625C;margin:-6px 0 14px;text-align:center}.x-terms.t2{grid-template-columns:1fr 1fr}.x-pk2.x-solo{grid-template-columns:1fr;max-width:none}.x-solo .x-terms.t2{max-width:480px;margin-left:auto;margin-right:auto}.x-mini{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 26px}.x-mini>div{background:#fff;border:1px solid rgba(184,117,62,.35);border-radius:10px;padding:18px 18px 16px;box-shadow:0 2px 10px rgba(29,31,28,.05)}.x-mini h4{font:700 18px Gelasio;color:#1D1F1C;margin:0 0 6px;padding-top:10px;border-top:3px solid #B8753E;display:inline-block}.x-mini p{font:400 14.5px/1.55 Outfit;color:#3d423d;margin:0}@media(max-width:640px){.x-mini{grid-template-columns:1fr}}.x-solo .x-mini{grid-template-columns:repeat(4,1fr)}@media(max-width:1000px){.x-solo .x-mini{grid-template-columns:1fr 1fr}}@media(max-width:640px){.x-solo .x-mini{grid-template-columns:1fr}}.x-solo .x-btn.c{max-width:480px;margin-left:auto;margin-right:auto;display:block}.x-solo>.x-card>.x-line,.x-solo>.x-card>h3,.x-solo>.x-card>p{text-align:center}
+/* dark editorial: home + about match services */
+html body .paths{background:linear-gradient(180deg,#24302A 0%,#1D1F1C 100%);padding-block:56px 88px;margin-top:-1px}
+html body .hero .wave path{fill:#24302A}
+html body .paths .path-card{background:rgba(246,247,244,.035);border:1px solid rgba(184,117,62,.38);color:#F6F7F4;box-shadow:none;border-radius:4px;padding:30px 24px}
+html body .paths .path-card:hover{background:rgba(246,247,244,.06);transform:translateY(-3px)}
+html body .paths .path-card svg{stroke:#F6F7F4;color:#F6F7F4;opacity:.9}
+html body .paths .path-card b{color:#B8753E}html body .paths .path-card{position:relative}html body .paths .path-card.pc-core::before{content:"Strong Ground\2019s core work";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#B8753E;color:#fff;font:600 11px Outfit;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+html body .paths .path-card .offers span{color:rgba(246,247,244,.74)}
+html body .paths .path-card .offers strong{color:#F6F7F4}
+html body .paths .path-card .go{color:#B8753E}
+html body .paths .path-card .rule{background:#B8753E}
+html body .paths .path-card.pc-core{background:#F4EFE7;color:#1D1F1C;border-color:#B8753E;box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 0 0 8px #F4EFE7,inset 0 0 0 9px rgba(184,117,62,.35)}
+html body .paths .path-card.pc-core svg{stroke:#1D1F1C;color:#1D1F1C}
+html body .paths .path-card.pc-core b{color:var(--x-sage)}
+html body .paths .path-card.pc-core .offers span{color:#4A4F4A}
+html body .paths .path-card.pc-core .offers strong{color:#1D1F1C}
+html body .paths .path-card.pc-core .go{color:#B8753E}
+html body #monthly-email{background:#2E3B32;color:#F6F7F4;border-top:1px solid rgba(184,117,62,.35)}
+html body #monthly-email h2{color:#F6F7F4}
+html body #monthly-email p{color:rgba(246,247,244,.78)}
+html body #monthly-email .eyebrow{color:#B8753E}
+html body #monthly-email label{color:#F6F7F4}
+html body .about-me{background:linear-gradient(180deg,#24302A 0%,#1D1F1C 100%);color:#F6F7F4;padding-top:72px}
+html body .about-me .journey-head .eyebrow{color:#B8753E}
+html body .about-me .jt{color:#F6F7F4}
+html body .about-me .jt span{color:#B8753E}
+html body .about-me .journey-head .lede{color:rgba(246,247,244,.76)}
+html body .about-me .timeline b{color:#F6F7F4}
+html body .about-me .timeline li>span:last-child{color:rgba(246,247,244,.7)}
+html body .about-me .timeline .yr{color:#B8753E}
+html body .about-me .tl-wrap button,html body .about-me .tl-nav button{color:#F6F7F4;border-color:rgba(246,247,244,.5)}
+html body .about-me .about-letter,html body .about-me .about-letter p,html body .about-me .about-letter h2{color:#1D1F1C}html body .about-me .about-letter h2 .desk{color:#B8753E}
+.nav-soon{cursor:default;opacity:.85}.nav-soon small{font:600 9px Outfit;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#B8753E;border-radius:999px;padding:2px 6px;margin-left:4px;vertical-align:2px}
+
+html body .gt{background:linear-gradient(180deg,#24302A 0%,#1D1F1C 100%);color:#F6F7F4;padding:8px 0 96px}
+.gt .gt-grid{display:grid;grid-template-columns:5fr 7fr;gap:36px;align-items:start;margin-top:28px}
+.gt .gt-ways{display:grid;gap:16px}
+.gt .gt-tile{display:grid;gap:4px;padding:22px 24px;border:1px solid rgba(184,117,62,.38);border-radius:4px;background:rgba(246,247,244,.035);color:#F6F7F4;text-decoration:none;transition:transform .15s,background .15s}
+.gt .gt-tile:hover{transform:translateY(-2px);background:rgba(246,247,244,.06)}
+.gt .gt-k{font:600 11px Outfit;letter-spacing:.18em;text-transform:uppercase;color:#B8753E}
+.gt .gt-tile b{font:700 1.2rem Gelasio,serif}
+.gt .gt-tile span:last-child{color:rgba(246,247,244,.72);font-size:.92rem}
+.gt .gt-soc{padding:18px 4px 0}.gt .gt-icons{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.gt #contact{background:#F4EFE7;color:#1D1F1C;border:1px solid #B8753E;border-radius:4px;padding:30px;box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 0 0 8px #F4EFE7,inset 0 0 0 9px rgba(184,117,62,.35)}
+.gt #contact h3{color:#1D1F1C}
+@media(max-width:860px){.gt .gt-grid{grid-template-columns:1fr}}
+#book .book-grid{grid-template-columns:minmax(0,760px);justify-content:center}
+</style><section class="sgx" id="services" aria-label="Services"><img class="x-bgimg big" src="img/f1e503b2d927.jpg" alt="Marquis Washington coaching a room of teachers" style="object-position:62% 30%" loading="lazy"><div class="x-wrap">
 <div class="x-intro"><div class="x-hero"><span class="x-eye">Services</span><h2>One standard of coaching. <em>Three ways in.</em></h2><p>Every option is led by Marquis and paid before it starts, so the work can begin right away.</p><div class="x-sig"><b>Marquis Washington</b>Founder, Strong Ground</div></div><div></div></div>
 <div class="x-grid">
  <a class="x-col" href="#svc-teachers"><div class="x-num">I.</div><div class="x-who">For educators booking for themselves</div><h3>Teachers &amp; staff</h3><div class="x-rule"></div><div class="x-amt">$65 <small>a session</small></div><div class="x-sub">Twice a week, $100 a week</div><ul class="x-ck"><li>Booked and paid by you, for your own growth</li><li>1:1 support, planning, feedback or data meetings</li><li>Once or twice a week, no monthly commitment</li><li>Classroom management and behavior</li><li>Any grade, any subject</li><li>Evening and weekend times</li></ul><span class="x-btn o">Coaching for myself</span></a>
@@ -1351,7 +1399,41 @@ fetch('https://formspree.io/f/xgayeold',{method:'POST',headers:{'Accept':'applic
     </div>
   </section>
 
-  <section id="book">
+  <section class="sgx gt" id="get-in-touch">
+  <div class="wrap">
+    <div class="x-sec x-sh"><span class="x-n">Contact</span><h3>Get in touch</h3><p>Questions about coaching, tutoring or anything else. Pick whatever is easiest for you.</p></div>
+    <div class="gt-grid">
+      <div class="gt-ways">
+        <a class="gt-tile" href="mailto:stronggroundic@gmail.com"><span class="gt-k">Email</span><b>stronggroundic@gmail.com</b><span>I reply within 1 business day.</span></a>
+        <a class="gt-tile" href="tel:+18159169421"><span class="gt-k">Call or text</span><b>(815) 916-9421</b><span>Leave a message and I'll call you back.</span></a>
+        <a class="gt-tile" href="#" id="gt-chat"><span class="gt-k">Chat</span><b>Chat with Marquis</b><span>Mon to Fri, 10 AM to 7 PM Central.</span></a>
+        <div class="gt-soc"><span class="gt-k">Follow along</span><div class="gt-icons"><a href="https://www.facebook.com/stronggroundic" target="_blank" rel="noopener" aria-label="Strong Ground on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M14 8.6V7.2c0-.6.4-.9 1-.9h2V3h-2.8C11.4 3 10 4.7 10 7v1.6H7.5V12H10v9h4v-9h2.8l.5-3.4z"/></svg></a><a href="https://www.instagram.com/stronggroundic" target="_blank" rel="noopener" aria-label="Strong Ground on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="sf" cx="17.3" cy="6.7" r="1.1"/></svg></a><a href="https://www.linkedin.com/company/stronggroundic" target="_blank" rel="noopener" aria-label="Strong Ground on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a><a href="https://www.tiktok.com/@stronggroundic" target="_blank" rel="noopener" aria-label="Strong Ground on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sf" d="M16.6 3h-3.2v12.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .9.1V9.3a6 6 0 1 0 5 5.9V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z"/></svg></a><a href="https://www.youtube.com/@stronggroundic" target="_blank" rel="noopener" aria-label="Strong Ground on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path class="sf" d="M10 9.2v5.6l4.8-2.8z"/></svg></a></div></div>
+      </div>
+      <form class="panel" id="contact" aria-label="Contact form">
+          <h3>Send a message</h3>
+          
+          <label for="c-name">Name<input id="c-name" required></label>
+          <label for="c-email">Email<input id="c-email" type="email" required></label>
+          <label for="c-org" id="c-org-wrap" hidden>School or network<input id="c-org" placeholder="School, network or district name"></label>
+          <label for="c-role">What's this about?
+            <select id="c-role" required><option value="" selected disabled>Choose one</option><option value="Parent or family member">Parent: free tutoring plan</option><option value="Parent question">Parent: another question</option><option>Teacher</option><option>School leader</option><option>Network or district leader</option><option value="Feedback">Feedback on a session</option><option>Other</option></select>
+          </label>
+          <div class="kid-row" id="c-kid-wrap" hidden><label for="c-grade">Child's grade<select id="c-grade"><option value="" selected disabled>Choose one</option><option>Kindergarten</option><option>1st grade</option><option>2nd grade</option><option>3rd grade</option><option>4th grade</option><option>5th grade</option><option>6th grade</option><option>7th grade</option><option>8th grade</option><option>9th grade</option><option>10th grade</option><option>11th grade</option><option>12th grade</option></select></label><label for="c-subj">Subject<input id="c-subj" placeholder="Reading, math, writing, test prep..."></label></div>
+          <label for="c-rec" id="c-rec-wrap" hidden>May I record sessions? <span class="opt">Your price is the same either way.</span>
+            <select id="c-rec"><option value="" selected disabled>Choose one</option><option>No recording</option><option>Record for my planning only (never shared)</option><option>Record, and short clips may promote Strong Ground (face shown)</option><option>Record, and short clips may promote Strong Ground (face blurred)</option><option>Record, and short clips may promote Strong Ground (voice only)</option></select>
+          </label>
+          <fieldset class="heard"><legend>How did you hear about us? <span class="opt">(optional, one tap)</span></legend><div class="pills"><label><input type="radio" name="c-heard" value="Facebook"><span>Facebook</span></label><label><input type="radio" name="c-heard" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="c-heard" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="c-heard" value="LinkedIn"><span>LinkedIn</span></label><label><input type="radio" name="c-heard" value="YouTube"><span>YouTube</span></label><label><input type="radio" name="c-heard" value="Google"><span>Google</span></label><label><input type="radio" name="c-heard" value="A friend or colleague"><span>A friend or colleague</span></label><label><input type="radio" name="c-heard" value="An email from Marquis"><span>An email from Marquis</span></label><label><input type="radio" name="c-heard" value="Other"><span>Other</span></label></div><label class="heard-who" hidden>Who can we thank? <span class="opt">(optional, they get a $10 credit)</span><input id="c-ref" autocomplete="off"></label></fieldset>
+          <label for="c-msg">How can Strong Ground help?<textarea id="c-msg" required placeholder="Parents: tell us the subject, grade and what you've noticed at home."></textarea></label>
+          <p class="note"><b>Sending work?</b> After you send this message, you'll get an email from Marquis. Reply to it with a photo of your child's most recent graded work or test, or with your pre-work if you're a teacher.</p>
+          <p class="note">Student work is used only to support that child or teacher.</p>
+          <p class="note">Had a session? <a href="feedback.html">Leave feedback</a>. It takes 2 minutes.</p>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="status" hidden></p>
+        </form>
+    </div>
+  </div>
+</section>
+<section id="book">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Book and contact</span>
@@ -1406,27 +1488,7 @@ fetch('https://formspree.io/f/xgayeold',{method:'POST',headers:{'Accept':'applic
           <p class="zoom-note"><b>Sessions are on Zoom</b> (Google Meet available on request). Your join link arrives in your confirmation email and calendar invite. Times show in your own time zone.</p>
           <p class="note">Paid sessions are paid when you book, by card, Apple Pay, Google Pay or Cash App Pay. Cancel at least one business day ahead for a full refund. Schools receive an invoice and pay before the work begins.</p>
         </div>
-        <form class="panel" id="contact" aria-label="Contact form">
-          <h3>Send a message</h3>
-          <p class="note book-instead">Booking a session instead? <a href="#book">Pick a time</a>.</p>
-          <label for="c-name">Name<input id="c-name" required></label>
-          <label for="c-email">Email<input id="c-email" type="email" required></label>
-          <label for="c-org" id="c-org-wrap" hidden>School or network<input id="c-org" placeholder="School, network or district name"></label>
-          <label for="c-role">What's this about?
-            <select id="c-role" required><option value="" selected disabled>Choose one</option><option value="Parent or family member">Parent: free tutoring plan</option><option value="Parent question">Parent: another question</option><option>Teacher</option><option>School leader</option><option>Network or district leader</option><option value="Feedback">Feedback on a session</option><option>Other</option></select>
-          </label>
-          <div class="kid-row" id="c-kid-wrap" hidden><label for="c-grade">Child's grade<select id="c-grade"><option value="" selected disabled>Choose one</option><option>Kindergarten</option><option>1st grade</option><option>2nd grade</option><option>3rd grade</option><option>4th grade</option><option>5th grade</option><option>6th grade</option><option>7th grade</option><option>8th grade</option><option>9th grade</option><option>10th grade</option><option>11th grade</option><option>12th grade</option></select></label><label for="c-subj">Subject<input id="c-subj" placeholder="Reading, math, writing, test prep..."></label></div>
-          <label for="c-rec" id="c-rec-wrap" hidden>May I record sessions? <span class="opt">Your price is the same either way.</span>
-            <select id="c-rec"><option value="" selected disabled>Choose one</option><option>No recording</option><option>Record for my planning only (never shared)</option><option>Record, and short clips may promote Strong Ground (face shown)</option><option>Record, and short clips may promote Strong Ground (face blurred)</option><option>Record, and short clips may promote Strong Ground (voice only)</option></select>
-          </label>
-          <fieldset class="heard"><legend>How did you hear about us? <span class="opt">(optional, one tap)</span></legend><div class="pills"><label><input type="radio" name="c-heard" value="Facebook"><span>Facebook</span></label><label><input type="radio" name="c-heard" value="Instagram"><span>Instagram</span></label><label><input type="radio" name="c-heard" value="TikTok"><span>TikTok</span></label><label><input type="radio" name="c-heard" value="LinkedIn"><span>LinkedIn</span></label><label><input type="radio" name="c-heard" value="YouTube"><span>YouTube</span></label><label><input type="radio" name="c-heard" value="Google"><span>Google</span></label><label><input type="radio" name="c-heard" value="A friend or colleague"><span>A friend or colleague</span></label><label><input type="radio" name="c-heard" value="An email from Marquis"><span>An email from Marquis</span></label><label><input type="radio" name="c-heard" value="Other"><span>Other</span></label></div><label class="heard-who" hidden>Who can we thank? <span class="opt">(optional, they get a $10 credit)</span><input id="c-ref" autocomplete="off"></label></fieldset>
-          <label for="c-msg">How can Strong Ground help?<textarea id="c-msg" required placeholder="Parents: tell us the subject, grade and what you've noticed at home."></textarea></label>
-          <p class="note"><b>Sending work?</b> After you send this message, you'll get an email from Marquis. Reply to it with a photo of your child's most recent graded work or test, or with your pre-work if you're a teacher.</p>
-          <p class="note">Student work is used only to support that child or teacher.</p>
-          <p class="note">Had a session? <a href="feedback.html">Leave feedback</a>. It takes 2 minutes.</p>
-          <button class="btn btn-primary" type="submit">Send message</button>
-          <p class="status" hidden></p>
-        </form>
+        
       </div>
     </div>
   </section>
@@ -1700,7 +1762,7 @@ function sound(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!A
 }catch(e){}}
 var seen=false;try{seen=sessionStorage.getItem('sg-stacked')==='1';sessionStorage.setItem('sg-stacked','1')}catch(e){}
 if(!seen)play();
-c.parentNode.addEventListener('click',function(){play();if(!reduce)sound()});
+/* click replay removed (Marquis 1/1) */
 })();
 </script>
 <script>
@@ -1809,7 +1871,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href]');
 <script>document.addEventListener('click',function(e){var b=e.target.closest('.pc-btn');if(!b)return;var k=b.dataset.pc,open=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.pc-btn').forEach(function(x){x.setAttribute('aria-expanded','false')});document.querySelectorAll('.pc-detail').forEach(function(d){d.hidden=true});if(open){b.setAttribute('aria-expanded','true');var d=document.getElementById('pc-'+k);d.hidden=false;d.scrollIntoView({behavior:'smooth',block:'nearest'})}});</script>
 <script>(function(){
 var main=document.getElementById('top'),me=document.getElementById('monthly-email'),back=document.getElementById('sg-back');
-var PAGES={about:['mission','about','results-sec'],services:['services'],schools:['svc-schools'],teachers:['svc-teachers'],families:['svc-families'],book:['book']};
+var PAGES={about:['mission','about','results-sec'],services:['services'],schools:['svc-schools'],teachers:['svc-teachers'],families:['svc-families'],book:['book'],contact:['get-in-touch']};
 function tops(){var a=[].slice.call(main.children).filter(function(x){return x.tagName==='SECTION'});if(me)a.push(me);return a}
 function topOf(el){while(el&&el.parentElement!==main&&el!==me)el=el.parentElement;return el}
 function pageOf(sec){for(var k in PAGES)if(PAGES[k].indexOf(sec.id)>=0)return k;return 'home'}
@@ -1846,3 +1908,4 @@ var last=0,acc=0;function glide(ts){if(!rm&&seen&&!paused){var dt=last?Math.min(
 requestAnimationFrame(glide);lite();
 })();</script>
 
+<script>(function(){var c=document.getElementById("gt-chat");if(c)c.addEventListener("click",function(e){e.preventDefault();if(window.sgOpenChat)sgOpenChat()})})();</script>
